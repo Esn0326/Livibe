@@ -466,27 +466,44 @@ window.setupArenaMapControls = function (svg, controls) {
         if (config.id === 'taipei-dome-baseball') {
             zones = Array.from(diagram.querySelectorAll('path[id]')).filter((element) => /^tpdb-\d+$/.test(element.id));
         }
+        if (config.id === 'national-theater-taipei') {
+            const theater = diagram.querySelector('g[id="nth"]');
+            zones = Array.from(theater?.children || []).filter((element) =>
+                element.id.startsWith('nth-') && !['nth-stage', 'nth-op'].includes(element.id));
+        }
         if (!zones.length) {
             const rootGroup = diagram.querySelector(':scope > g') || diagram;
             const candidates = Array.from(rootGroup.children).filter((element) => {
                 const tag = element.tagName.toLowerCase();
                 const id = element.id || '';
                 if (!['path', 'polygon', 'rect', 'g'].includes(tag) || !id) return false;
+                if (element.matches('[pointer-events="none"]')) return false;
                 if (/(?:^|[-_])(stage|foh|back|background|bg|outline|base|mask|clip)(?:$|[-_])/i.test(id)) return false;
                 if (tag === 'g' && !/(?:^|[-_])ch\d*$/i.test(id)) return false;
                 return true;
             });
             zones = candidates;
         }
+        const sourceIds = zones.map((zone, index) => zone.id || `zone-${index + 1}`);
+        const reservedIds = new Set(sourceIds.map((id) => id.toLowerCase()));
+        const usedIds = new Set();
         zones.forEach((zone, index) => {
-            const sourceId = zone.id || `zone-${index + 1}`;
-            const zoneId = `${config.id}:${sourceId.toLowerCase()}`;
-            const accessible = /(?:^|[-_])ch\d*$/i.test(sourceId);
+            const sourceId = sourceIds[index];
+            const baseId = sourceId.toLowerCase();
+            let uniqueId = baseId;
+            if (usedIds.has(baseId)) {
+                let suffix = 2;
+                do {
+                    uniqueId = `${baseId}-${suffix++}`;
+                } while (reservedIds.has(uniqueId) || usedIds.has(uniqueId));
+            }
+            usedIds.add(uniqueId);
+            const accessible = /(?:^|[-_])ch\d*(?:_\d+)?$/i.test(sourceId);
             const label = zone.dataset.fullname
                 || zone.getAttribute('aria-label')
                 || (accessible ? '無障礙席' : sourceId.replace(/^[^-_]+[-_]/, '').replace(/[-_]/g, ' '));
             zone.classList.add('arena-zone');
-            zone.dataset.zone = zoneId;
+            zone.dataset.zone = `${config.id}:${uniqueId}`;
             zone.dataset.zoneLabel = label;
             try {
                 const box = zone.getBBox();
@@ -517,6 +534,13 @@ window.setupArenaMapControls = function (svg, controls) {
         diagram.setAttribute('viewBox', sourceSvg.getAttribute('viewBox') || config.viewBox || '0 0 1000 1000');
         diagram.setAttribute('fill', sourceSvg.getAttribute('fill') || 'none');
         diagram.innerHTML = sourceSvg.innerHTML;
+        const decorationSelector = config.id === 'osaka-jo-hall'
+            ? '.pointer-events-none, g[id="ojh"] > path[id]:not([id^="ojh-"])'
+            : '.pointer-events-none';
+        diagram.querySelectorAll(decorationSelector).forEach((element) => {
+            element.setAttribute('pointer-events', 'none');
+            element.setAttribute('aria-hidden', 'true');
+        });
         return normalizeZones(diagram, config);
     }
 

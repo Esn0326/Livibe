@@ -88,11 +88,11 @@ const CUSTOM_VENUE_OVERRIDES = {
             city: '台北市',
             citySource: 'Taipei',
             capacity: 15000,
-            zones: 48,
+            zones: 85,
             mapType: 'taipei',
             configs: [
-                { id: 'taipei-arena-single', label: '單側舞台', mapKind: 'taipei-single', zoneCount: 48 },
-                { id: 'taipei-arena-center', label: '中央舞台', mapKind: 'taipei-center', zoneCount: 48 }
+                { id: 'taipei-arena-single', label: '單側舞台', mapKind: 'taipei-single', zoneCount: 85 },
+                { id: 'taipei-arena-center', label: '中央舞台', mapKind: 'taipei-center', zoneCount: 110 }
             ]
         };
     },
@@ -238,6 +238,7 @@ async function renderVenueConfig(venue, config, requestedZoneId = null) {
     if (!zones) return;
     $('#featured-zones').textContent = zones.length;
     const requestedZone = zones.find((zone) => zone.dataset.zone === requestedZoneId);
+    if (requestedZoneId && !requestedZone) updateVenueUrl();
     const initialZone = requestedZone || (!imported ? zones[0] : null);
     const select = window.LIVIBE_MAP_UTILS.bindZones(zones, selectZone);
     if (initialZone) select(initialZone, { syncUrl: Boolean(requestedZone) });
@@ -300,7 +301,7 @@ function renderVenues() {
             <div class="venue-card-content">
                 <div><small>${escapeHtml(venue.region)} · ${venue.configs.length} 種舞台配置</small><strong class="venue-score">等待投稿</strong></div>
                 <h3>${escapeHtml(venue.name)}</h3>
-                <p>已收錄 ${venue.configs.length} 份座位圖 · ${venue.zones ? `${venue.zones} 個座位區` : '互動分區載入後顯示'}</p>
+                <p>已收錄 ${venue.configs.length} 份座位圖 · ${venue.zones ? `${venue.configs.length > 1 ? '預設配置 ' : ''}${venue.zones} 個座位區` : '互動分區載入後顯示'}</p>
                 <span class="text-link">查看座位圖 →</span>
             </div>
         </button>`).join('') || '<div class="empty-state">找不到符合條件的場館。</div>';
