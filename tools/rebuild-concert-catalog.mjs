@@ -6,22 +6,26 @@ import vm from 'node:vm';
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const outputPath = resolve(projectRoot, 'assets/data/site-data.js');
 const posterSourcePath = resolve(projectRoot, 'tools/concert-posters.json');
-const posterSources = JSON.parse(await readFile(posterSourcePath, 'utf8'));
-const CATALOG_SNAPSHOT = '2026-10-15';
+const posterSources = Object.assign({}, ...await Promise.all([
+    posterSourcePath,
+    resolve(projectRoot, 'tools/concert-poster-overrides.json')
+].map(async (path) => JSON.parse(await readFile(path, 'utf8')))));
+const ticketLinkOverrides = JSON.parse(await readFile(resolve(projectRoot, 'tools/concert-ticket-links.json'), 'utf8'));
+const CATALOG_SNAPSHOT = '2026-12-10';
 const slugify = (value) => String(value || '')
     .trim()
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, '-')
     .replace(/^-|-$/g, '');
 
-// Snapshot: 2026-10-15. This catalog intentionally covers ticketed concerts,
+// Snapshot: 2026-12-10. This catalog intentionally covers ticketed concerts,
 // concert-style music festivals and announced future shows in Taiwan. Pure fan
 // meetings, award ceremonies, sports intermissions and date-less rumours are
 // excluded. See non/research/concert-data-sources.md for the research trail.
 const events = [];
-const add = (artist, venue, dates, theme, organizer = '未提供', posterUrl = '') => {
+const add = (artist, venue, dates, theme, organizer = '未提供', posterUrl = '', idDate) => {
     const normalizedDates = Array.isArray(dates) ? dates : [dates];
-    const id = `${slugify(theme)}-${normalizedDates[0]}-${slugify(venue)}`;
+    const id = `${slugify(theme)}-${idDate || normalizedDates[0]}-${slugify(venue)}`;
     events.push({
         id,
         artists: Array.isArray(artist) ? artist : [artist],
@@ -302,11 +306,13 @@ add('TWS', '高雄巨蛋', ['2026-10-24'], "2026 TWS TOUR '24/7:FOR:YOU' IN KAOH
 add('PLAVE', '國立體育大學綜合體育館 (林口體育館)', ['2026-10-23', '2026-10-24'], '2026 PLAVE World Tour [KEEP IT MANIC] in Taipei', 'APPLEWOOD Taiwan');
 add('Vaundy', '台北小巨蛋', ['2026-10-31', '2026-11-01'], 'Vaundy ASIA ARENA TOUR 2026 “HORO”', '大鴻藝術');
 add('告五人 (Accusefive)', '台北小巨蛋', ['2026-11-06', '2026-11-07', '2026-11-08'], '《在這裡 @century》世界巡迴演唱會', '相信音樂');
+add('小宇 宋念宇', '台北流行音樂中心 表演廳', ['2026-11-07'], '《不，完美的人》演唱會', '寬宏藝術 / 台灣索尼音樂娛樂', 'https://www.tmc.taipei/files/17864281855P4iJU7qj1.jpg');
 add('孫盛希 (Shi Shi)', 'Legacy TERA', ['2026-11-01'], 'Shi Shi [The Taste Of…] 世界巡迴 台北場', 'Live Nation Taiwan');
 add('徐暐翔 (Vash Hsu)', 'Legacy Taipei 傳 音樂展演空間', ['2026-11-08'], '《愛火山的人》專場演唱會', 'Live Nation Taiwan / 台灣索尼音樂娛樂');
 add('82MAJOR', 'Clapper Studio', ['2026-11-08'], '82CLUB : OUT OF CONTROL in TAIPEI', 'iMe TW');
 add('yung kai', 'Zepp New Taipei', ['2026-11-11'], "stay with the ocean, i'll find you: asia tour 2026", 'Live Nation Taiwan');
 add('Culture Wars', 'Legacy Taipei 傳 音樂展演空間', ['2026-11-13'], 'CULTURE WARS LIVE IN TAIPEI 2026', 'Live Nation Taiwan');
+add('木村拓哉 (Takuya Kimura)', '台北流行音樂中心 表演廳', ['2026-11-13', '2026-11-14'], 'TAKUYA KIMURA Live Tour 2026 Checkpoint in TAIPEI', '大鴻藝術BIG ART / 超級圓頂SUPER DOME', 'https://www.tmc.taipei/files/1781514452EKs7BsiRDD.jpeg');
 add('Juice Boy', 'SUB LIVE', ['2026-11-14'], 'Where Forever Ends Live Concert 2026', 'Live Nation Taiwan');
 add('Malcolm Todd', 'TICC 台北國際會議中心', ['2026-11-23'], 'Malcolm Todd: Do That Again Tour', 'Live Nation Taiwan');
 add('山下智久', '高雄流行音樂中心 海音館', ['2026-11-14'], '2026 巡迴演唱會 DREAMING 高雄場');
@@ -316,22 +322,30 @@ add('BTS', '高雄國家體育場', ['2026-11-19', '2026-11-21', '2026-11-22'], 
 add('BABYMONSTER', '台北小巨蛋', ['2026-11-21', '2026-11-22'], 'BABYMONSTER WORLD TOUR [CHOOM] in TAIPEI');
 add('wave to earth', 'TICC 台北國際會議中心', ['2026-11-24'], 'wave to earth - the pieces tour', 'Live Nation Taiwan');
 add('Joji', '高雄巨蛋', ['2026-11-27'], 'JOJI SOLARIS', 'Live Nation Taiwan');
+add('多組藝人', '高雄巨蛋', ['2026-11-29'], '2026 K-WONDER < TRIANGLE > IN KAOHSIUNG', 'SHOW Office Entertainment Co., Ltd.');
 add('Young K', 'TICC 台北國際會議中心', ['2026-11-28', '2026-11-29'], 'Young K Solo Tour <YOUNGEST> in TAIPEI', 'Live Nation Taiwan');
+add('Diana Krall', '台北流行音樂中心 表演廳', ['2026-11-28', '2026-11-29'], '遠東璀璨饗宴 - 爵士天后 戴安娜・克瑞兒', 'MNA牛耳藝術', 'https://www.tmc.taipei/files/1788853997uvsZ2pZuFO.jpg');
 add(['言承旭', '吳建豪', '周渝民', '五月天 阿信'], '台北大巨蛋', ['2026-11-28', '2026-11-29'], 'F✦FOREVER 恆星之城・光年赴約・臺北 限定場演唱會', '用心音樂 / 相信音樂 / 寬魚國際 / Live Nation Taiwan');
 add('MAMAMOO', '台北小巨蛋', ['2026-11-28', '2026-11-29'], 'MAMAMOO 2026 WORLD TOUR <4WARD> in TAIPEI', '希林國際 / VIBE MAKER 希波企劃', 'https://www-ws.gov.taipei/001/Upload/617/relpic/28176/9713315/8d67f75e-a235-4a4b-b865-fbce152b2d7c.png');
 add('DOMi + JD Beck', 'Clapper Studio', ['2026-12-04'], 'DOMi & JD BECK - WHO ASKED? Tour', 'Live Nation Taiwan');
 add('brb.', 'Clapper Studio', ['2026-12-05'], 'brb. “half/lives” Tour', 'Live Nation Taiwan');
+add('五月天 阿信', '台北小巨蛋', ['2026-12-06'], 'ASHIN A:LIVE 阿信．創作現場｜不見不散', '相信音樂 / 用心音樂');
 add('Khalid', 'TICC 台北國際會議中心', ['2026-12-07'], "Khalid: It's Always Summer Somewhere Tour", 'Live Nation Taiwan');
 add('FKJ', 'Zepp New Taipei', ['2026-12-08'], 'FKJ – Tyber Tour in Taipei', 'Live Nation Taiwan');
 add('Slowdive', 'Zepp New Taipei', ['2026-12-10'], 'Slowdive 2026 Live in Taipei', 'ULC Presents 有料創藝');
+add(['蛋堡 Soft Lipa', '國蛋 GorDoN', 'MISS KO 葛仲珊', '李英宏 aka DJ Didilong', '夜貓組', '李權哲', 'PUZZLEMAN', 'DJ MR.GIN', '陳嫺靜', '趙翊帆', '方品融 Pearl Fang', '迪拉 Dela'], '台北流行音樂中心 表演廳', ['2026-12-12', '2026-12-13'], '《K21》顏社二十一週年演唱會', '顏社企業有限公司', 'https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg');
 add('田馥甄 (Hebe)', '台北小巨蛋', ['2026-12-12', '2026-12-13', '2026-12-15', '2026-12-18', '2026-12-19', '2026-12-20'], '要去什麼地方 2026台北小巨蛋演唱會', '樂來樂好有限公司 / 何樂音樂有限公司', 'https://www-ws.gov.taipei/001/Upload/617/relpic/28176/9713720/7bba5940-80f8-48f0-9be5-17017b4b3fce.jpg');
 add('劉若英', '台北小巨蛋', ['2026-12-05'], '《飛行日》2026巡迴演唱會 台北站', '相信音樂 / 相遇音樂');
 add('T.O.P', '高雄巨蛋', ['2026-12-19'], 'T.O.P PRE-STUDIO 2026 in KAOHSIUNG', 'APPLEWOOD Taiwan');
+add('都敬秀 (DOH KYUNG SOO)', '高雄流行音樂中心 海音館', ['2026-12-19', '2026-12-20'], '2026－2027 DOH KYUNG SOO CONCERT TOUR ［DAY OFF］ IN KAOHSIUNG', 'D-SHOW TAIWAN');
 add('Mr.Children', '台北小巨蛋', ['2026-12-26', '2026-12-27'], 'Mr.Children Tour 2026 “Saturday in the Park”', '雅慕斯娛樂股份有限公司', 'https://www-ws.gov.taipei/001/Upload/617/relpic/28176/9716413/baebf606-ce09-4683-b954-43e954546cc1.jpg');
 add('鄭宜農 (Enno Cheng)', '高雄流行音樂中心 LIVE WAREHOUSE 大庫', ['2026-12-27'], '《缺與圓之後 Inter-Phases》高雄演唱會', '邊走邊聽有限公司');
 add('鼓鼓 呂思緯 (GBOYSWAG)', '台北流行音樂中心 表演廳', ['2026-12-26'], '《我現在又在想你了 Missing You All Over Again》巡迴演唱會');
+add(['張衞健 (Dicky Cheung)', '蘇永康 (William So)'], '高雄流行音樂中心 海音館', ['2026-12-27'], 'D＆W 2026 健．康演唱會 IN KAOHSIUNG', '映礫娛樂 hEhA Music');
 add('Stray Kids', '台北大巨蛋', ['2026-12-12'], 'Stray Kids World Tour “RUN IT” in Taipei', 'Live Nation Taiwan');
 add('滅火器 (Fire EX.)', '高雄巨蛋', ['2026-12-12', '2026-12-13'], 'ON FIRE DAY 2026 高雄巨蛋演唱會');
+add('宇宙人', 'Legacy TERA', ['2026-12-17', '2026-12-18'], '《Dear You》Live Tour', '相信音樂 / 相遇音樂');
+add('宇宙人', '高雄流行音樂中心 LIVE WAREHOUSE', ['2027-01-01', '2027-01-02'], '《Dear You》Live Tour', '相信音樂 / 相遇音樂');
 add('5 Seconds of Summer', '台北流行音樂中心 表演廳', ['2026-11-25'], '5 SECONDS OF SUMMER: EVERYONE’S A STAR! WORLD TOUR', 'Live Nation Taiwan');
 add('Kodaline', 'TICC 台北國際會議中心', ['2026-08-24'], 'Kodaline – Farewell Tour', 'Live Nation Taiwan');
 add('The Kid LAROI', 'Zepp New Taipei', ['2026-07-03', '2026-07-07', '2026-07-08'], 'THE KID LAROI: A PERFECT WORLD TOUR', 'Live Nation Taiwan');
@@ -343,7 +357,11 @@ add('拍謝少年', '高雄流行音樂中心 海音館', ['2026-10-10'], '2026 
 add('蔡健雅', '高雄流行音樂中心 海音館', ['2026-10-17'], '2026 Takao Rock 打狗祭 KMC Select ➤國泰世華銀行 蔡健雅 除此之外 Into The B-Sides', '高雄流行音樂中心');
 add('尤雅', '高雄流行音樂中心 海音館', ['2026-10-24'], '尤雅- 2026《往事只能回味》演唱會-高雄站');
 
-// 2027 — officially announced future shows as of 2026-10-15.
+// 2027 — officially announced future shows as of 2026-12-07.
+add('ARTMS', 'Zepp New Taipei', ['2027-01-03'], '2027 ARTMS World Tour <Art of BLUE BLOOD> in TAIPEI', '韓韻娛樂');
+add(['JEONGHAN', 'JOSHUA'], '台北小巨蛋', ['2027-01-08', '2027-01-09', '2027-01-10'], 'JEONGHAN X JOSHUA JOURNEY INTO [DREAMING] - TAIPEI');
+add('Novel Fergus', 'Clapper Studio', ['2027-01-08'], '《你情我願》演唱會－台北站', 'Live Nation Taiwan');
+add('告五人 (Accusefive)', '高雄巨蛋', ['2027-01-09', '2027-01-10'], '《在這裡 @century》世界巡迴演唱會', '相信音樂');
 add('BOYNEXTDOOR', '國立體育大學綜合體育館 (林口體育館)', ['2027-01-08', '2027-01-09', '2027-01-10'], 'BOYNEXTDOOR TOUR ‘KNOCK ON Vol.2’ IN TAIPEI', '遠雄創藝');
 add('Blue', '高雄流行音樂中心 海音館', ['2027-01-17'], 'Blue 25th Anniversary Tour in Kaohsiung', 'Live Nation Taiwan');
 add('Against The Current', 'TICC 台北國際會議中心', ['2027-01-15'], 'AGAINST THE CURRENT : TILL DEATH & BACK TOUR', 'Live Nation Taiwan');
@@ -353,7 +371,40 @@ add('Freya Skye', 'Zepp New Taipei', ['2027-02-22'], 'Freya Skye - Stars Align T
 add('溫室雜草 (Easy Weeds)', 'Legacy TERA', ['2027-01-29'], '〖衝突的意義_Mastering〗溫室雜草專輯發片最大場', 'Live Nation Taiwan');
 add('Roy Kim', 'Zepp New Taipei', ['2027-01-30'], '2026-27 ROY KIM LIVE TOUR [R:O:Y] in TAIPEI');
 add('beabadoobee', '高雄流行音樂中心 海音館', ['2027-04-11'], 'The Powerlines Tour', 'Live Nation Taiwan');
+add('Bryan Adams', 'TICC 台北國際會議中心', ['2027-03-23'], 'Bryan Adams: Bare Bones', 'Live Nation Taiwan');
+add('草蜢', '台北小巨蛋', ['2027-01-16', '2027-01-17'], 'THREE IN LOVE 演唱會2027-台北站', '寬魚國際');
+add('KATSEYE', '桃園會展中心', ['2027-02-14'], 'THE WILDWORLD TOUR', 'Live Nation Taiwan');
+add('KARD', 'Zepp New Taipei', ['2027-01-10'], 'KARD 2027 WORLD TOUR ‘NOW HERE’ IN TAIPEI', '歐妮娛樂');
+add('TIZZY BAC', '台北流行音樂中心 表演廳', ['2027-01-23'], '《我想你會變成20這樣都是我害的》演唱會', '相信音樂 / 相遇音樂', 'https://static.tixcraft.com/images/activity/field/27_tizzybac_fe97a4720f271b8fc0147bcbb9de890f.jpg');
+add('NCT WISH', '高雄巨蛋', ['2027-01-23'], "NCT WISH 2nd CONCERT TOUR 'INTO THE WISH : Face Our WISH' IN KAOHSIUNG");
+add('NEXZ', 'Zepp New Taipei', ['2027-02-20'], "NEXZ 1ST ASIA TOUR <SAUCIN' THE WORLD> IN TAIPEI", 'Live Nation Taiwan');
+add('Jang Wooyoung', 'Zepp New Taipei', ['2027-03-20'], 'Jang Wooyoung Concert in Taipei', 'Live Nation Taiwan');
+add('Disturbed', '台北南港展覽館一館', ['2027-05-22'], 'The Sickness & the Greatest Hits', 'Live Nation Taiwan');
 add('Bruno Mars', '高雄國家體育場', ['2027-05-01', '2027-05-02'], 'Bruno Mars - The Romantic Tour', 'Live Nation Taiwan');
+add('周蕙', '高雄巨蛋', ['2027-02-27'], '2027 好想好好愛周蕙 高雄巨蛋 演唱會');
+// Preserve the existing page and review ID when adding an earlier session.
+add('張震嶽', '台北小巨蛋', ['2027-04-16', '2027-04-17', '2027-04-18'], '國泰世華銀行 張震嶽「跟著感覺走」2027 台北演唱會', '本色音樂 / 滾石唱片', '', '2027-04-17');
+add('TOMORROW X TOGETHER', '高雄巨蛋', ['2027-03-06', '2027-03-07'], 'TOMORROW X TOGETHER WORLD TOUR <STEAL THE WIND> IN KAOHSIUNG', '遠雄創藝');
+
+// 2026-12-10 ticket platform audit.
+add("宇宙人", "Legacy Taichung", ["2027-02-13","2027-02-14"], "《Dear You》Live Tour", "相信音樂 / 相遇音樂");
+add("L’Arc-en-Ciel", "台北小巨蛋", ["2027-03-06","2027-03-07"], "L’Arc-en-Ciel 35th L’Anniversary TOUR -BEYOND- in TAIPEI", "Live Nation Taiwan");
+add("GLAY", "台北流行音樂中心 表演廳", ["2027-03-06","2027-03-07"], "GLAY Taipei LIVE 2027 “EXOFIRE”");
+add("Damien Rice", "Legacy TERA", ["2027-03-03"], "Damien Rice ‘O’ 25th Anniversary tour - Taipei");
+add("J.Y. PARK", "TICC 台北國際會議中心", ["2027-02-27"], "2027 J.Y. PARK CONCERT ＜WET＞ IN TAIPEI");
+add("多組藝人", "高雄駁二藝術特區", ["2027-03-20","2027-03-21"], "2027 大港開唱 Megaport Festival", "出日音樂");
+add("CRAVITY", "TICC 台北國際會議中心", ["2027-01-10"], "CRAVITY CONCERT〈SONOROUS〉IN TAIPEI");
+add("RBW Family", "國立體育大學綜合體育館 (林口體育館)", ["2027-02-13"], "2027 RBW Family Concert in Taipei");
+add("AiNA THE END", "TICC 台北國際會議中心", ["2027-10-16"], "AiNA THE END LIVE TOUR 2027 in TAIPEI");
+add("BIGBANG", "高雄國家體育場", ["2027-02-27","2027-02-28"], "BIGBANG 2026–2027 WORLD TOUR〈XX：COSMOS〉IN KAOHSIUNG");
+add("黃奇斌", "Legacy Taipei 傳 音樂展演空間", ["2026-12-19"], "《若無你我欲去佗位》限定專場", "大可文武");
+add("小球（莊鵑瑛）", "Legacy Taipei 傳 音樂展演空間", ["2026-12-12"], "2026 都市女聲：小球《Reset：Roots》台北場", "Legacy");
+add("周治平", "Legacy Taipei 傳 音樂展演空間", ["2026-12-13"], "周治平「有一首歌」演唱會 台北場");
+
+add("陳昇", "TICC 台北國際會議中心", ["2026-12-31"], "陳昇2027跨年演唱會《寂靜之喧嘩》", "宜辰整合行銷");
+add("溫蒂漫步 Wendy Wander", "台北流行音樂中心 表演廳", ["2027-03-27"], "THE HOUSE OF 溫蒂漫步 Wendy Wander 2026-2027 ASIA TOUR IN TAIPEI", "KKLIVE / 睦木文化");
+add("Tiffany（提芬妮）", "WESTAR", ["2027-02-21"], "提芬妮 40週年精選金曲台北演唱會", "創造精彩人生 / 摩得娛樂");
+add("渋谷すばる (SUBARU SHIBUTANI)", "Billboard Live TAIPEI", ["2026-12-19","2026-12-20"], "SUBARU SHIBUTANI 30th Anniversary Asia Tour 2026 in TAIPEI", "Billboard Live TAIPEI");
 
 const concerts = events.flatMap((event) => event.dates.flatMap((date) => event.artists.map((artist) => ({
     eventId: event.id,
@@ -364,6 +415,43 @@ const concerts = events.flatMap((event) => event.dates.flatMap((date) => event.a
     organizer: event.organizer,
     posterUrl: event.posterUrl
 })))).sort((a, b) => a.date.localeCompare(b.date) || a.theme.localeCompare(b.theme, 'zh-Hant') || a.artist.localeCompare(b.artist, 'zh-Hant'));
+
+// A poster source doubles as a ticket link only for a specific event on a recognized platform.
+const ticketPlatforms = [
+    ['拓元售票', /^tixcraft\.com\/activity\/detail\/[^/]+\/?$/i],
+    ['KKTIX', /^(?:[\w-]+\.kktix\.cc|kktix\.com)\/events\/[^/]+\/?$/i],
+    ['ibon 售票', /^ticket\.ibon\.com\.tw\/ActivityInfo\/Details\/\d+\/?$/i],
+    ['寬宏售票', /^(?:www\.)?kham\.com\.tw\/application\/utk02\/utk0201_(?:00)?\.aspx\?PRODUCT_ID=[\w-]+$/i],
+    ['iNDIEVOX', /^(?:www\.)?indievox\.com\/activity\/detail\/[^/]+\/?$/i],
+    ['Ticket Plus 遠大售票', /^ticketplus\.com\.tw\/activity\/[\da-f]{32}\/?$/i],
+    ['Live Nation Taiwan', /^(?:www\.)?livenation\.com\.tw\/(?:en\/)?event\/[^/]+-tickets-edp\d+\/?$/i]
+];
+
+function ticketLink(value) {
+    if (!URL.canParse(value)) return null;
+    const url = new URL(value);
+    if (url.protocol !== 'https:' || url.username || url.password) return null;
+    const productId = url.searchParams.get('PRODUCT_ID');
+    const eventPath = url.hostname + url.pathname + (productId ? '?PRODUCT_ID=' + productId : '');
+    const platform = ticketPlatforms.find(([, pattern]) => pattern.test(eventPath));
+    return platform ? { url: url.href, platform: platform[0] } : null;
+}
+
+const ticketLinks = {};
+for (const event of events) {
+    const override = ticketLinkOverrides[event.id];
+    const eventLink = ticketLink(override?.url || posterSources[event.id]?.sourcePageUrl);
+    if (override?.url && !eventLink) throw new Error('Invalid official ticket link: ' + event.id);
+    const sessions = Object.fromEntries(Object.entries(override?.sessions || {}).map(([date, url]) => {
+        const link = ticketLink(url);
+        if (!event.dates.includes(date) || !link) throw new Error('Invalid session ticket link: ' + event.id + ' (' + date + ')');
+        return [date, link];
+    }));
+    if (eventLink || Object.keys(sessions).length) ticketLinks[event.id] = { event: eventLink, sessions };
+}
+for (const eventId of Object.keys(ticketLinkOverrides)) {
+    if (!events.some((event) => event.id === eventId)) throw new Error('Unknown ticket link event: ' + eventId);
+}
 
 const existingSource = await readFile(outputPath, 'utf8');
 const sandbox = { window: {} };
@@ -382,6 +470,6 @@ const output = `/**
  * LIVIBE 網站資料唯一來源。
  * 集中管理演出、國家、城市、多語系、色票、場館與舞台配置。
  */
-window.LIVIBE_DATA = ${JSON.stringify({ meta, concerts, venueData: existingData.venueData }, null, 2)};\n`;
+window.LIVIBE_DATA = ${JSON.stringify({ meta, concerts, venueData: existingData.venueData, ticketLinks }, null, 2)};\n`;
 await writeFile(outputPath, output, 'utf8');
 console.log(`Rebuilt ${concerts.length} concert rows from ${events.length} verified events in site-data.js.`);

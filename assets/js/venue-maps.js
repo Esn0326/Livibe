@@ -413,6 +413,45 @@ window.setupArenaMapControls = function (svg, controls) {
 }());
 
 (function () {
+    const offlineBundleUrl = new URL('../venue-maps/offline-maps.js', document.currentScript.src);
+    const svgNamespace = 'http://www.w3.org/2000/svg';
+    let offlineBundle;
+
+    function loadOfflineBundle() {
+        if (!offlineBundle) {
+            offlineBundle = new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = offlineBundleUrl.href;
+                script.onload = () => {
+                    resolve(window.LIVIBE_OFFLINE_MAPS);
+                    script.remove();
+                };
+                script.onerror = () => {
+                    reject(new Error('無法讀取本機座位圖資料'));
+                    script.remove();
+                };
+                document.head.append(script);
+            }).catch((error) => {
+                offlineBundle = undefined;
+                throw error;
+            });
+        }
+        return offlineBundle;
+    }
+
+    async function loadSvgText(mapAsset) {
+        if (window.location.protocol === 'file:') {
+            const maps = await loadOfflineBundle();
+            const svgText = maps?.[mapAsset];
+            if (!svgText) throw new Error(`本機座位圖未收錄：${mapAsset}`);
+            return svgText;
+        }
+
+        const response = await fetch(mapAsset);
+        if (!response.ok) throw new Error(`座位圖載入失敗：${response.status}`);
+        return response.text();
+    }
+
     function sanitize(sourceSvg) {
         sourceSvg.querySelectorAll('script, foreignObject').forEach((element) => element.remove());
         sourceSvg.querySelectorAll('*').forEach((element) => {
@@ -422,7 +461,7 @@ window.setupArenaMapControls = function (svg, controls) {
         });
     }
 
-    function normalizeZones(diagram, venue, config, createView, infoStore) {
+    function normalizeZones(diagram, config) {
         let zones = Array.from(diagram.querySelectorAll('.arena-zone'));
         if (config.id === 'taipei-dome-baseball') {
             zones = Array.from(diagram.querySelectorAll('path[id]')).filter((element) => /^tpdb-\d+$/.test(element.id));
@@ -437,34 +476,27 @@ window.setupArenaMapControls = function (svg, controls) {
                 if (tag === 'g' && !/(?:^|[-_])ch\d*$/i.test(id)) return false;
                 return true;
             });
-            candidates.forEach((element) => element.classList.add('arena-zone'));
             zones = candidates;
         }
         zones.forEach((zone, index) => {
             const sourceId = zone.id || `zone-${index + 1}`;
             const zoneId = `${config.id}:${sourceId.toLowerCase()}`;
+            const accessible = /(?:^|[-_])ch\d*$/i.test(sourceId);
             const label = zone.dataset.fullname
                 || zone.getAttribute('aria-label')
-                || sourceId.replace(/^[^-_]+[-_]/, '').replace(/[-_]/g, ' ');
-            zone.classList.add('arena-zone', 'seat-zone');
+                || (accessible ? '無障礙席' : sourceId.replace(/^[^-_]+[-_]/, '').replace(/[-_]/g, ' '));
+            zone.classList.add('arena-zone');
             zone.dataset.zone = zoneId;
-            zone.dataset.hasPhoto = 'true';
             zone.dataset.zoneLabel = label;
-            zone.setAttribute('tabindex', '0');
-            zone.setAttribute('role', 'button');
-            zone.setAttribute('aria-label', `${label} 區`);
-            if (typeof createView === 'function' && infoStore) infoStore[zoneId] = createView(zone, index);
             try {
                 const box = zone.getBBox();
-                const displayLabel = /(?:^|[-_])ch\d*$/i.test(sourceId)
-                    ? '♿'
-                    : (zone.dataset.fullname || sourceId.replace(/^[^-_]+[-_]/, '').replace(/[-_]/g, ' '));
-                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-                const sourcePrefix = sourceId.split(/[-_]/)[0].toLowerCase();
-                text.classList.add('zone-label', `label-${sourcePrefix}`);
+                const displayLabel = accessible ? '♿' : label;
+                const text = document.createElementNS(svgNamespace, 'text');
+                text.classList.add('zone-label');
                 text.setAttribute('x', String(box.x + box.width / 2));
                 text.setAttribute('y', String(box.y + box.height / 2));
                 text.dataset.zoneId = sourceId;
+                if (zone.hasAttribute('transform')) text.setAttribute('transform', zone.getAttribute('transform'));
                 text.setAttribute('aria-hidden', 'true');
                 text.textContent = displayLabel;
                 zone.after(text);
@@ -473,22 +505,110 @@ window.setupArenaMapControls = function (svg, controls) {
         return zones;
     }
 
-    async function loadImportedMap({ diagram, venue, config, renderToken, createView, infoStore }) {
-        const response = await fetch(config.mapAsset);
-        if (!response.ok) throw new Error(`座位圖載入失敗：${response.status}`);
-        const svgText = await response.text();
+    async function loadImportedMap(diagram, config, renderToken) {
+        const svgText = await loadSvgText(config.mapAsset);
         const documentNode = new DOMParser().parseFromString(svgText, 'image/svg+xml');
-        if (documentNode.querySelector('parsererror')) throw new Error('座位圖 SVG 格式錯誤');
         const sourceSvg = documentNode.documentElement;
+        if (documentNode.querySelector('parsererror') || sourceSvg.namespaceURI !== svgNamespace || sourceSvg.localName !== 'svg') {
+            throw new Error('座位圖 SVG 格式錯誤');
+        }
         sanitize(sourceSvg);
         if (diagram.dataset.renderToken !== renderToken) return [];
         diagram.setAttribute('viewBox', sourceSvg.getAttribute('viewBox') || config.viewBox || '0 0 1000 1000');
-        diagram.setAttribute('preserveAspectRatio', sourceSvg.getAttribute('preserveAspectRatio') || 'xMidYMid meet');
+        diagram.setAttribute('fill', sourceSvg.getAttribute('fill') || 'none');
         diagram.innerHTML = sourceSvg.innerHTML;
-        return normalizeZones(diagram, venue, config, createView, infoStore);
+        return normalizeZones(diagram, config);
     }
 
-    window.LIVIBE_MAP_UTILS = Object.freeze({ loadImportedMap });
+    const customMaps = {
+        'taipei-single': () => window.singleSideArenaMapMarkup(),
+        'taipei-center': () => window.centralStageMapMarkup(),
+        linkou: () => window.linkouArenaMapMarkup()
+    };
+    let renderSequence = 0;
+
+    async function renderMap({ diagram, config, label, controls, createView, infoStore }) {
+        const renderToken = String(++renderSequence);
+        const imported = Boolean(config?.mapAsset && !config.mapKind);
+        diagram.dataset.renderToken = renderToken;
+        diagram.classList.remove('taipei-arena-diagram', 'linkou-arena-diagram', 'imported-venue-diagram', 'hide-no-photo');
+        const diagramClass = config?.mapKind === 'linkou' ? 'linkou-arena-diagram' : 'taipei-arena-diagram';
+        diagram.classList.add(imported ? 'imported-venue-diagram' : diagramClass);
+        diagram.setAttribute('aria-label', label);
+        diagram.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+        diagram.removeAttribute('fill');
+        diagram.style.width = '100%';
+        diagram.dataset.scale = '1';
+        if (diagram.parentElement) {
+            diagram.parentElement.scrollTop = 0;
+            diagram.parentElement.scrollLeft = 0;
+        }
+        window.setupArenaMapControls(diagram, controls);
+
+        const message = (copy, className, viewBox = '0 0 1000 600') => {
+            diagram.setAttribute('viewBox', viewBox);
+            diagram.innerHTML = `<text class="${className}" x="50%" y="50%">${copy}</text>`;
+        };
+        if (!config) {
+            message('此場館尚未建立座位配置', 'map-error-label');
+            return [];
+        }
+
+        try {
+            let zones;
+            if (imported) {
+                message('座位圖載入中…', 'map-loading-label', config.viewBox || '0 0 1000 1000');
+                zones = await loadImportedMap(diagram, config, renderToken);
+            } else {
+                diagram.setAttribute('viewBox', config.mapKind === 'linkou' ? '0 0 2550 2550' : '0 0 2550 3488');
+                diagram.innerHTML = customMaps[config.mapKind]();
+                zones = [...diagram.querySelectorAll('.seat-zone')];
+            }
+            if (diagram.dataset.renderToken !== renderToken) return null;
+            zones.forEach((zone, index) => {
+                const name = zone.dataset.zoneLabel || zone.getAttribute('aria-label')
+                    || zone.querySelector('.zone-label')?.textContent.trim() || zone.dataset.zone;
+                zone.classList.add('seat-zone');
+                zone.dataset.zoneLabel = name;
+                zone.dataset.hasPhoto = 'false';
+                zone.setAttribute('tabindex', '0');
+                zone.setAttribute('role', 'button');
+                zone.setAttribute('aria-label', name);
+                zone.querySelectorAll('.zone-label').forEach((label) => label.setAttribute('aria-hidden', 'true'));
+                if (imported && createView && infoStore) infoStore[zone.dataset.zone] = createView(zone, index);
+            });
+            return zones;
+        } catch (error) {
+            if (diagram.dataset.renderToken !== renderToken) return null;
+            console.error(error);
+            message('座位圖載入失敗', 'map-error-label');
+            return [];
+        }
+    }
+
+    function bindZones(zones, onSelect) {
+        const select = (zone, options) => {
+            zones.forEach((item) => {
+                const selected = item === zone;
+                item.classList.toggle('active', selected);
+                item.setAttribute('aria-pressed', String(selected));
+            });
+            onSelect(zone.dataset.zone, options);
+        };
+        zones.forEach((zone) => {
+            zone.setAttribute('aria-pressed', 'false');
+            zone.addEventListener('click', () => select(zone));
+            zone.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    select(zone);
+                }
+            });
+        });
+        return select;
+    }
+
+    window.LIVIBE_MAP_UTILS = Object.freeze({ renderMap, bindZones });
 }());
 
 /* 台北小巨蛋精修配置 */

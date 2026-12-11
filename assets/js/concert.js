@@ -140,11 +140,39 @@ function updateRatingSummary(event) {
         : `分數來自本頁實際送出的演後評價。${sampleNote}資料目前只儲存在你的瀏覽器。`;
 }
 
+function renderTicketLink(event, session) {
+    const links = window.LIVIBE_DATA?.ticketLinks?.[event.id];
+    const source = links?.sessions?.[session.date] || links?.event;
+    const todayInTaiwan = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei' }).format(new Date());
+    const past = session.date < todayInTaiwan;
+    const link = qs('#ticket-link');
+    const status = qs('#ticket-status');
+    const url = source?.url && URL.canParse(source.url) ? new URL(source.url) : null;
+    const valid = url?.protocol === 'https:' && !url.username && !url.password;
+
+    qs('#ticket-panel').hidden = false;
+    link.hidden = !valid;
+    if (!valid) {
+        link.removeAttribute('href');
+        status.textContent = past ? '此場次已結束，尚未收錄原售票連結。' : '尚未收錄官方售票連結。';
+        return;
+    }
+
+    link.href = url.href;
+    link.className = past ? 'secondary-button' : 'primary-button';
+    link.textContent = past ? '查看原售票頁 ↗' : '前往官方售票 ↗';
+    link.setAttribute('aria-label', `${link.textContent.slice(0, -2)}（${source.platform}，另開分頁）`);
+    status.textContent = past
+        ? `${source.platform} · 此場次已結束`
+        : `${source.platform} · 開賣與票況以官方公告為準`;
+}
+
 function updateSession(index) {
     currentSessionIndex = index;
     const session = currentEvent.sessions[index];
     qs('#display-date').textContent = session.label;
     qs('#display-venue').textContent = session.venue;
+    renderTicketLink(currentEvent, session);
     qs('#display-map').href = mapsUrl(session.venue);
     qs('#diagram-venue-name').textContent = `${session.venue} · 本場配置`;
     renderConcertVenueConfiguration(currentEvent, session);
@@ -274,13 +302,6 @@ function genericConcertImportedView(zone, venue, config, index) {
     };
 }
 
-function customConcertMapMarkup(config) {
-    if (config.mapKind === 'taipei-single') return window.singleSideArenaMapMarkup();
-    if (config.mapKind === 'taipei-center') return window.centralStageMapMarkup();
-    if (config.mapKind === 'linkou') return window.linkouArenaMapMarkup();
-    return '';
-}
-
 function renderConcertConfigControl(event, session, venue, config) {
     const container = qs('#concert-config-admin');
     if (!container) return;
@@ -312,17 +333,6 @@ async function renderConcertVenueConfiguration(event, session) {
     renderConcertConfigControl(event, session, venue, config);
     const diagram = qs('#stage-svg-diagram');
     if (!diagram) return;
-    const renderToken = `${event.id}:${session.date}:${config?.id || 'missing'}:${Date.now()}`;
-    diagram.dataset.renderToken = renderToken;
-    diagram.classList.remove('taipei-arena-diagram', 'linkou-arena-diagram', 'imported-venue-diagram');
-    diagram.classList.add(config?.mapKind === 'linkou'
-        ? 'linkou-arena-diagram'
-        : config?.mapKind
-            ? 'taipei-arena-diagram'
-            : 'imported-venue-diagram');
-    diagram.style.width = '100%';
-    diagram.dataset.scale = '1';
-    diagram.setAttribute('aria-label', `${session.venue}・${config?.label || '尚無配置'}互動座位圖`);
     const hideButton = document.querySelector('#venue-section [data-map-action="hide-empty"]');
     if (hideButton) {
         hideButton.disabled = true;
@@ -331,52 +341,64 @@ async function renderConcertVenueConfiguration(event, session) {
         hideButton.classList.remove('active');
     }
 
-    if (!venue || !config) {
-        diagram.setAttribute('viewBox', '0 0 1000 600');
-        diagram.innerHTML = '<text class="map-error-label" x="500" y="300">此場館尚未建立座位配置</text>';
-        return;
-    }
+    qs('#view-title').textContent = '請選擇座位區';
+    qs('#view-location').textContent = session.venue;
+    qs('#view-score').textContent = '--';
+    qs('#view-description').textContent = config ? '點選座位圖上的區域，查看視野參考。' : '此場館尚未建立座位配置。';
+    qs('#view-tags').replaceChildren();
+    const photo = qs('#seat-view-photo');
+    photo.classList.add('is-placeholder');
+    photo.style.backgroundImage = 'none';
+    photo.innerHTML = '<span>等待真實視野投稿</span>';
 
-    try {
-        if (config.mapAsset && !config.mapKind) {
-            diagram.setAttribute('viewBox', config.viewBox || '0 0 1000 1000');
-            diagram.innerHTML = '<text class="map-loading-label" x="50%" y="50%">座位圖載入中…</text>';
-            await window.LIVIBE_MAP_UTILS.loadImportedMap({
-                diagram,
-                venue,
-                config,
-                renderToken,
-                createView: (zone, index) => genericConcertImportedView(zone, venue, config, index),
-                infoStore: CONCERT_IMPORTED_ZONE_INFO
-            });
-        } else {
-            diagram.setAttribute('viewBox', config.mapKind === 'linkou' ? '0 0 2550 2550' : '0 0 2550 3488');
-            diagram.innerHTML = customConcertMapMarkup(config);
-        }
-        if (diagram.dataset.renderToken !== renderToken) return;
-        bindSvgStageControls();
-    } catch (error) {
-        console.error(error);
-        if (diagram.dataset.renderToken === renderToken) {
-            diagram.setAttribute('viewBox', '0 0 1000 600');
-            diagram.innerHTML = '<text class="map-error-label" x="500" y="300">座位圖載入失敗</text>';
-        }
+    const zones = await window.LIVIBE_MAP_UTILS.renderMap({
+        diagram,
+        config,
+        label: `${session.venue}・${config?.label || '尚無配置'}互動座位圖`,
+        controls: document.querySelector('#venue-section [data-map-tools]'),
+        createView: (zone, index) => genericConcertImportedView(zone, venue, config, index),
+        infoStore: CONCERT_IMPORTED_ZONE_INFO
+    });
+    if (!zones) return;
+    bindSvgStageControls(zones);
+    if (config && !zones.length) qs('#view-description').textContent = '目前沒有可選擇的座位區。';
+}
+
+function renderDetailPoster(event) {
+    const poster = qs('#detail-poster');
+    const setPoster = (url) => {
+        poster.style.setProperty('--detail-poster-image', `url(${JSON.stringify(url)})`);
+    };
+    setPoster(event.poster);
+    if (event.poster === event.fallbackPoster) return;
+
+    const posterProbe = new Image();
+    posterProbe.addEventListener('error', () => setPoster(event.fallbackPoster), { once: true });
+    const focus = window.LIVIBE_POSTER_FOCUS?.[event.poster];
+    if (focus) {
+        posterProbe.addEventListener('load', () => {
+            const placeFocus = () => {
+                const { width, height } = poster.getBoundingClientRect();
+                const scale = Math.max(width / posterProbe.naturalWidth, height / posterProbe.naturalHeight);
+                const offset = (point, imageSize, frameSize) => {
+                    // Center the face group while keeping the frame covered by the image.
+                    return Math.max(frameSize - imageSize, Math.min(0, frameSize / 2 - point * imageSize));
+                };
+                const x = offset(focus[0], posterProbe.naturalWidth * scale, width);
+                const y = offset(focus[1], posterProbe.naturalHeight * scale, height);
+                poster.style.setProperty('--detail-poster-position', `${x}px ${y}px`);
+            };
+            placeFocus();
+            new ResizeObserver(placeFocus).observe(poster);
+        }, { once: true });
     }
+    posterProbe.src = event.poster;
 }
 
 function renderDetail(event) {
     currentEvent = event;
     document.title = `LIVIBE | ${event.title}`;
-    const poster = qs('#detail-poster');
-    const setPoster = (url) => {
-        poster.style.backgroundImage = `linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.62)), url("${url}")`;
-    };
-    setPoster(event.poster);
-    if (event.poster !== event.fallbackPoster) {
-        const posterProbe = new Image();
-        posterProbe.addEventListener('error', () => setPoster(event.fallbackPoster), { once: true });
-        posterProbe.src = event.poster;
-    }
+    renderDetailPoster(event);
     qs('#tag-display').textContent = typeLabel(event.tag);
     qs('#tag-display').className = `type-pill tag-${event.tag.toLowerCase()}`;
     qs('#status-display').textContent = event.isUpcoming ? '即將到來' : '歷史演出';
@@ -392,7 +414,10 @@ function renderDetail(event) {
     dropdown.innerHTML = event.sessions.map((session, index) => `<option value="${index}">${escapeHtml(session.label)} · ${escapeHtml(session.venue)}</option>`).join('');
     qs('#session-container').style.display = event.sessions.length > 1 ? 'block' : 'none';
     dropdown.addEventListener('change', () => updateSession(Number(dropdown.value)));
-    updateSession(0);
+    const requestedDate = new URLSearchParams(window.location.search).get('date');
+    const sessionIndex = Math.max(0, event.sessions.findIndex((session) => session.date === requestedDate));
+    dropdown.value = String(sessionIndex);
+    updateSession(sessionIndex);
 
     renderArtists(event);
     renderNews(event);
@@ -436,7 +461,7 @@ async function loadDetail() {
 }
 
 loadDetail();
-function bindSvgStageControls() {
+function bindSvgStageControls(zones) {
     const stageDescriptions = {
         v001: { title: '特區 001', location: '平面區 · 前段左側', score: '9.2', copy: '距離表演者很近，能清楚看到表情；觀看主舞台需要稍微向右轉。', tags: ['近距離', '側面視角'], photo: 0 },
         v002: { title: '特區 002', location: '平面區 · 中央偏左', score: '9.0', copy: '兼顧近距離震撼感與主音場表現，延伸舞台經過時距離很近。', tags: ['延伸舞台近', '音場均衡'], photo: 1 },
@@ -452,36 +477,17 @@ function bindSvgStageControls() {
     Object.assign(stageDescriptions, window.TAIPEI_ARENA_ZONES || {});
     Object.assign(stageDescriptions, window.LINKOU_ARENA_ZONES || {});
     Object.assign(stageDescriptions, CONCERT_IMPORTED_ZONE_INFO);
-    const zones = document.querySelectorAll('#stage-svg-diagram .seat-zone');
-    zones.forEach((zone) => {
-        zone.addEventListener('click', () => {
-            // 移除其他區塊的 active 類別
-            zones.forEach((item) => item.classList.remove('active'));
-            // 為當前點擊區塊加上 active 類別
-            zone.classList.add('active');
-
-            const zoneId = zone.dataset.zone;
-            if (stageDescriptions[zoneId]) {
-                const view = stageDescriptions[zoneId];
-                qs('#view-title').textContent = view.title;
-                qs('#view-location').textContent = view.location;
-                qs('#view-score').textContent = '--';
-                qs('#view-description').textContent = view.copy;
-                qs('#view-tags').innerHTML = [...new Set([...view.tags, '等待真實投稿'])].map((tag) => `<span>${escapeHtml(tag)}</span>`).join('');
-                qs('#seat-view-photo').classList.add('is-placeholder');
-                qs('#seat-view-photo').style.backgroundImage = 'none';
-                qs('#seat-view-photo').innerHTML = `<span>${escapeHtml(view.title)} · 等待真實視野投稿</span>`;
-            }
-        });
+    const select = window.LIVIBE_MAP_UTILS.bindZones(zones, (zoneId) => {
+        const view = stageDescriptions[zoneId];
+        if (!view) return;
+        qs('#view-title').textContent = view.title;
+        qs('#view-location').textContent = view.location;
+        qs('#view-score').textContent = '--';
+        qs('#view-description').textContent = view.copy;
+        qs('#view-tags').innerHTML = [...new Set([...view.tags, '等待真實投稿'])].map((tag) => `<span>${escapeHtml(tag)}</span>`).join('');
+        qs('#seat-view-photo').classList.add('is-placeholder');
+        qs('#seat-view-photo').style.backgroundImage = 'none';
+        qs('#seat-view-photo').innerHTML = `<span>${escapeHtml(view.title)} · 等待真實視野投稿</span>`;
     });
-
-    const firstZone = document.querySelector('#stage-svg-diagram .seat-zone');
-    if (firstZone) firstZone.dispatchEvent(new Event('click'));
-
-    zones.forEach((zone) => zone.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            zone.dispatchEvent(new Event('click'));
-        }
-    }));
+    if (zones.length) select(zones[0]);
 }

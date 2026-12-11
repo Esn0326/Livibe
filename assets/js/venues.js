@@ -150,7 +150,7 @@ function formatCapacity(capacity) {
 }
 
 function genericImportedView(zone, venue, config, index) {
-    const label = zone.dataset.fullname || zone.getAttribute('aria-label') || zone.id || `區域 ${index + 1}`;
+    const label = zone.dataset.zoneLabel || `區域 ${index + 1}`;
     return {
         location: `${venue.name} · ${label}`,
         title: `${label} 座位視野`,
@@ -170,9 +170,6 @@ function updateVenueUrl(zoneId = null) {
 }
 
 function selectZone(zoneId, { syncUrl = true } = {}) {
-    document.querySelectorAll('#featured-diagram .seat-zone').forEach((zone) => {
-        zone.classList.toggle('active', zone.dataset.zone === zoneId);
-    });
     const shared = window.TAIPEI_ARENA_ZONES?.[zoneId];
     const linkou = window.LINKOU_ARENA_ZONES?.[zoneId];
     const imported = window.LIVIBE_IMPORTED_ZONE_INFO?.[zoneId];
@@ -194,40 +191,7 @@ function selectZone(zoneId, { syncUrl = true } = {}) {
     if (syncUrl) updateVenueUrl(zoneId);
 }
 
-async function loadImportedMap(diagram, venue, config, renderToken) {
-    return window.LIVIBE_MAP_UTILS.loadImportedMap({
-        diagram,
-        venue,
-        config,
-        renderToken,
-        createView: (zone, index) => genericImportedView(zone, venue, config, index),
-        infoStore: window.LIVIBE_IMPORTED_ZONE_INFO
-    });
-}
-
-function customMapMarkup(config) {
-    if (config.mapKind === 'linkou') return window.linkouArenaMapMarkup();
-    if (config.mapKind === 'taipei-single') return window.singleSideArenaMapMarkup();
-    if (config.mapKind === 'taipei-center') return window.centralStageMapMarkup();
-    return '';
-}
-
-function bindZoneInteractions(diagram) {
-    diagram.querySelectorAll('.seat-zone').forEach((zone) => {
-        zone.addEventListener('click', () => selectZone(zone.dataset.zone));
-        zone.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                selectZone(zone.dataset.zone);
-            }
-        });
-    });
-}
-
-function resetMapTools(diagram, imported) {
-    diagram.classList.remove('hide-no-photo');
-    diagram.style.width = '100%';
-    diagram.dataset.scale = '1';
+function resetMapTools() {
     const hideButton = document.querySelector('#featured-venue [data-map-action="hide-empty"]');
     hideButton?.classList.remove('active');
     if (hideButton) {
@@ -256,45 +220,27 @@ async function renderVenueConfig(venue, config, requestedZoneId = null) {
     $('#featured-zone-copy').textContent = '現階段提供座位區定位與配置參考；照片、描述與評分必須由真實投稿資料產生。';
     const diagram = $('#featured-diagram');
     const imported = Boolean(config.mapAsset && !config.mapKind);
-    const renderToken = `${venue.id}:${config.id}:${Date.now()}`;
-    diagram.dataset.renderToken = renderToken;
-    diagram.classList.remove('taipei-arena-diagram', 'linkou-arena-diagram', 'imported-venue-diagram');
-    diagram.classList.add(imported ? 'imported-venue-diagram' : (venue.mapType === 'linkou' ? 'linkou-arena-diagram' : 'taipei-arena-diagram'));
-    diagram.setAttribute('aria-label', `${venue.name}・${config.label}互動座位圖`);
-    resetMapTools(diagram, imported);
-    $('#featured-zones').textContent = imported ? '…' : (config.zoneCount || venue.zones || 0);
+    resetMapTools();
+    $('#featured-zones').textContent = '…';
     $('#featured-map-caption').textContent = imported
         ? `點選座位區查看視野摘要 · ${config.label} · 座位圖已轉為 LIVIBE 本機資產`
         : venue.mapType === 'linkou'
             ? '點選座位區查看視野摘要 · 林口體育館為單一標準舞台配置'
             : '點選座位區查看視野摘要 · 台北小巨蛋 LIVIBE 精修配置';
-    window.setupArenaMapControls(diagram, document.querySelector('#featured-venue [data-map-tools]'));
-
-    try {
-        if (imported) {
-            diagram.setAttribute('viewBox', config.viewBox || '0 0 1000 1000');
-            diagram.innerHTML = '<text class="map-loading-label" x="50%" y="50%">座位圖載入中…</text>';
-            const importedZones = await loadImportedMap(diagram, venue, config, renderToken);
-            if (diagram.dataset.renderToken === renderToken) {
-                $('#featured-zones').textContent = importedZones.length;
-            }
-        } else {
-            diagram.setAttribute('viewBox', venue.mapType === 'linkou' ? '0 0 2550 2550' : '0 0 2550 3488');
-            diagram.innerHTML = customMapMarkup(config);
-        }
-        if (diagram.dataset.renderToken !== renderToken) return;
-        bindZoneInteractions(diagram);
-        const zones = Array.from(diagram.querySelectorAll('.seat-zone'));
-        const requestedZone = zones.find((zone) => zone.dataset.zone === requestedZoneId);
-        const initialZone = requestedZone || (!imported ? zones[0] : null);
-        if (initialZone) selectZone(initialZone.dataset.zone, { syncUrl: Boolean(requestedZone) });
-    } catch (error) {
-        console.error(error);
-        if (diagram.dataset.renderToken === renderToken) {
-            diagram.setAttribute('viewBox', '0 0 1000 600');
-            diagram.innerHTML = '<text class="map-error-label" x="500" y="300">座位圖載入失敗</text>';
-        }
-    }
+    const zones = await window.LIVIBE_MAP_UTILS.renderMap({
+        diagram,
+        config,
+        label: `${venue.name}・${config.label}互動座位圖`,
+        controls: document.querySelector('#featured-venue [data-map-tools]'),
+        createView: (zone, index) => genericImportedView(zone, venue, config, index),
+        infoStore: window.LIVIBE_IMPORTED_ZONE_INFO
+    });
+    if (!zones) return;
+    $('#featured-zones').textContent = zones.length;
+    const requestedZone = zones.find((zone) => zone.dataset.zone === requestedZoneId);
+    const initialZone = requestedZone || (!imported ? zones[0] : null);
+    const select = window.LIVIBE_MAP_UTILS.bindZones(zones, selectZone);
+    if (initialZone) select(initialZone, { syncUrl: Boolean(requestedZone) });
 }
 
 function showVenue(venue, { configId = null, zoneId = null, scroll = true } = {}) {

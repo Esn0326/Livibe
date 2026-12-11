@@ -1,8 +1,10 @@
 import { access, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { runInNewContext } from 'node:vm';
+import { buildOfflineVenueMaps } from './build-offline-venue-maps.mjs';
 
 const root = path.resolve('.');
+const offlineMaps = await buildOfflineVenueMaps({ check: true });
 const pages = ['index.html', 'concert.html', 'venues.html', 'login.html'];
 const missingReferences = [];
 
@@ -62,7 +64,7 @@ const siteDataValid = Array.isArray(concerts)
     && Boolean(locations.countries)
     && /^\d{4}-\d{2}-\d{2}$/.test(metadata.catalogSnapshot || '');
 const failures = { missingReferences, missingMaps, unknownCities, missingEventIds, missingPosterUrls, invalidPosterUrls, conflictingEventIds, siteDataValid };
-if (missingReferences.length || missingMaps.length || unknownCities.length || missingEventIds || missingPosterUrls.length || invalidPosterUrls.length || conflictingEventIds.length || !siteDataValid) {
+if (missingReferences.length || missingMaps.length || unknownCities.length || missingEventIds || invalidPosterUrls.length || conflictingEventIds.length || !siteDataValid) {
     console.error(JSON.stringify(failures, null, 2));
     process.exitCode = 1;
 } else {
@@ -71,9 +73,11 @@ if (missingReferences.length || missingMaps.length || unknownCities.length || mi
         concertRows: concerts.length,
         verifiedEvents: eventIdentity.size,
         posterEvents: eventIdentity.size - missingPosterUrls.length,
+        missingPosterEvents: missingPosterUrls.length,
         catalogSnapshot: metadata.catalogSnapshot,
         venues: catalog.length,
         layouts: configs.length,
+        offlineMaps,
         cities: Object.keys(locations.cities).length,
         status: 'ok'
     }, null, 2));

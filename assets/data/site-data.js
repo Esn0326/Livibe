@@ -4,7 +4,7 @@
  */
 window.LIVIBE_DATA = {
   "meta": {
-    "catalogSnapshot": "2026-10-15",
+    "catalogSnapshot": "2026-12-10",
     "catalogScope": "2022–2027 台灣已舉行及已正式公告演出",
     "catalogPolicy": "排除純傳聞、未定日期活動、典禮與體育中場演出"
   },
@@ -1051,7 +1051,7 @@ window.LIVIBE_DATA = {
       "date": "2023-09-17",
       "theme": "WOLVES ON PARADE World Tour",
       "organizer": "好玩國際文化",
-      "posterUrl": "https://di1w2o32ai2v6.cloudfront.net/images/detailed/8/01_3svl-mn.jpg"
+      "posterUrl": "https://cdn-d.smehost.net/sites/b71033bd4d9d460aa0d233b704164142/wp-content/uploads/2023/09/MWAM_%E6%BC%94%E5%A0%B4%E6%9C%83%E4%B8%BB%E8%A6%96%E8%A6%BA.jpg"
     },
     {
       "eventId": "if-y-all-weren-t-here-i-d-be-crying-tour-2023-09-20-台北南港展覽館一館",
@@ -2743,7 +2743,7 @@ window.LIVIBE_DATA = {
       "date": "2025-03-16",
       "theme": "The TENSE in Taipei",
       "organizer": "Live Nation Taiwan",
-      "posterUrl": "https://cdn-origin.cool-style.com.tw/cool/2025/01/474457848_1016857187142260_7060256012327963042_n.jpg"
+      "posterUrl": "https://itix2go.com/upload/program/373/16049bd739eee475c5f9042e3950b2aa8_m.png"
     },
     {
       "eventId": "雙生火焰演唱會-2025-03-22-台北小巨蛋",
@@ -5455,6 +5455,15 @@ window.LIVIBE_DATA = {
       "posterUrl": "https://www-ws.gov.taipei/001/Upload/617/relpic/28176/9706235/93e60da8-eb13-4c72-b7dc-13a7e4a16ce3.jpg"
     },
     {
+      "eventId": "不-完美的人-演唱會-2026-11-07-台北流行音樂中心-表演廳",
+      "artist": "小宇 宋念宇",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-11-07",
+      "theme": "《不，完美的人》演唱會",
+      "organizer": "寬宏藝術 / 台灣索尼音樂娛樂",
+      "posterUrl": "https://www.tmc.taipei/files/17864281855P4iJU7qj1.jpg"
+    },
+    {
       "eventId": "在這裡-century-世界巡迴演唱會-2026-11-06-台北小巨蛋",
       "artist": "告五人 (Accusefive)",
       "venue": "台北小巨蛋",
@@ -5509,6 +5518,15 @@ window.LIVIBE_DATA = {
       "posterUrl": "https://static.tixcraft.com/images/activity/26_cw_de1755a7f09d1609b74b349b6b45a9a5.jpg"
     },
     {
+      "eventId": "takuya-kimura-live-tour-2026-checkpoint-in-taipei-2026-11-13-台北流行音樂中心-表演廳",
+      "artist": "木村拓哉 (Takuya Kimura)",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-11-13",
+      "theme": "TAKUYA KIMURA Live Tour 2026 Checkpoint in TAIPEI",
+      "organizer": "大鴻藝術BIG ART / 超級圓頂SUPER DOME",
+      "posterUrl": "https://www.tmc.taipei/files/1781514452EKs7BsiRDD.jpeg"
+    },
+    {
       "eventId": "2026-巡迴演唱會-dreaming-高雄場-2026-11-14-高雄流行音樂中心-海音館",
       "artist": "山下智久",
       "venue": "高雄流行音樂中心 海音館",
@@ -5525,6 +5543,15 @@ window.LIVIBE_DATA = {
       "theme": "2026 LE SSERAFIM TOUR ‘PUREFLOW’ IN TAIPEI",
       "organizer": "未提供",
       "posterUrl": "https://static.tixcraft.com/images/activity/26_lsf_d2e5ded2d933545dbab2c34b221608e1.jpg"
+    },
+    {
+      "eventId": "takuya-kimura-live-tour-2026-checkpoint-in-taipei-2026-11-13-台北流行音樂中心-表演廳",
+      "artist": "木村拓哉 (Takuya Kimura)",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-11-14",
+      "theme": "TAKUYA KIMURA Live Tour 2026 Checkpoint in TAIPEI",
+      "organizer": "大鴻藝術BIG ART / 超級圓頂SUPER DOME",
+      "posterUrl": "https://www.tmc.taipei/files/1781514452EKs7BsiRDD.jpeg"
     },
     {
       "eventId": "where-forever-ends-live-concert-2026-2026-11-14-sub-live",
@@ -5635,6 +5662,15 @@ window.LIVIBE_DATA = {
       "posterUrl": "https://www.kaoarena.com.tw/Uploads/ReservationImg/639142788020518976.jpg"
     },
     {
+      "eventId": "遠東璀璨饗宴-爵士天后-戴安娜-克瑞兒-2026-11-28-台北流行音樂中心-表演廳",
+      "artist": "Diana Krall",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-11-28",
+      "theme": "遠東璀璨饗宴 - 爵士天后 戴安娜・克瑞兒",
+      "organizer": "MNA牛耳藝術",
+      "posterUrl": "https://www.tmc.taipei/files/1788853997uvsZ2pZuFO.jpg"
+    },
+    {
       "eventId": "f-forever-恆星之城-光年赴約-臺北-限定場演唱會-2026-11-28-台北大巨蛋",
       "artist": "五月天 阿信",
       "venue": "台北大巨蛋",
@@ -5687,6 +5723,24 @@ window.LIVIBE_DATA = {
       "theme": "Young K Solo Tour <YOUNGEST> in TAIPEI",
       "organizer": "Live Nation Taiwan",
       "posterUrl": "https://dynamicmedia.livenationinternational.com/s/n/h/0621f760-e62e-489a-857c-0e32bbd74008.png?format=webp&width=1920&quality=75"
+    },
+    {
+      "eventId": "2026-k-wonder-triangle-in-kaohsiung-2026-11-29-高雄巨蛋",
+      "artist": "多組藝人",
+      "venue": "高雄巨蛋",
+      "date": "2026-11-29",
+      "theme": "2026 K-WONDER < TRIANGLE > IN KAOHSIUNG",
+      "organizer": "SHOW Office Entertainment Co., Ltd.",
+      "posterUrl": "https://www.kaoarena.com.tw/Uploads/ReservationImg/639287185733097195.jpg"
+    },
+    {
+      "eventId": "遠東璀璨饗宴-爵士天后-戴安娜-克瑞兒-2026-11-28-台北流行音樂中心-表演廳",
+      "artist": "Diana Krall",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-11-29",
+      "theme": "遠東璀璨饗宴 - 爵士天后 戴安娜・克瑞兒",
+      "organizer": "MNA牛耳藝術",
+      "posterUrl": "https://www.tmc.taipei/files/1788853997uvsZ2pZuFO.jpg"
     },
     {
       "eventId": "f-forever-恆星之城-光年赴約-臺北-限定場演唱會-2026-11-28-台北大巨蛋",
@@ -5770,6 +5824,15 @@ window.LIVIBE_DATA = {
       "posterUrl": "https://static.tixcraft.com/images/activity/26_brb_7622cdd03943eeb9011e12d851b9fa2d.jpg"
     },
     {
+      "eventId": "ashin-a-live-阿信-創作現場-不見不散-2026-12-06-台北小巨蛋",
+      "artist": "五月天 阿信",
+      "venue": "台北小巨蛋",
+      "date": "2026-12-06",
+      "theme": "ASHIN A:LIVE 阿信．創作現場｜不見不散",
+      "organizer": "相信音樂 / 用心音樂",
+      "posterUrl": "https://static.tixcraft.com/images/activity/26_ashin_8c1d3e4ceec58e20f9f0a01baa7f56b9.jpg"
+    },
+    {
       "eventId": "khalid-it-s-always-summer-somewhere-tour-2026-12-07-ticc-台北國際會議中心",
       "artist": "Khalid",
       "venue": "TICC 台北國際會議中心",
@@ -5795,6 +5858,123 @@ window.LIVIBE_DATA = {
       "theme": "Slowdive 2026 Live in Taipei",
       "organizer": "ULC Presents 有料創藝",
       "posterUrl": "https://static.tixcraft.com/images/activity/26_slowdive_9b88d289c430db888a8ed0583d3518cf.png"
+    },
+    {
+      "eventId": "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳",
+      "artist": "方品融 Pearl Fang",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-12-12",
+      "theme": "《K21》顏社二十一週年演唱會",
+      "organizer": "顏社企業有限公司",
+      "posterUrl": "https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg"
+    },
+    {
+      "eventId": "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳",
+      "artist": "李英宏 aka DJ Didilong",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-12-12",
+      "theme": "《K21》顏社二十一週年演唱會",
+      "organizer": "顏社企業有限公司",
+      "posterUrl": "https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg"
+    },
+    {
+      "eventId": "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳",
+      "artist": "李權哲",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-12-12",
+      "theme": "《K21》顏社二十一週年演唱會",
+      "organizer": "顏社企業有限公司",
+      "posterUrl": "https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg"
+    },
+    {
+      "eventId": "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳",
+      "artist": "夜貓組",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-12-12",
+      "theme": "《K21》顏社二十一週年演唱會",
+      "organizer": "顏社企業有限公司",
+      "posterUrl": "https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg"
+    },
+    {
+      "eventId": "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳",
+      "artist": "迪拉 Dela",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-12-12",
+      "theme": "《K21》顏社二十一週年演唱會",
+      "organizer": "顏社企業有限公司",
+      "posterUrl": "https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg"
+    },
+    {
+      "eventId": "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳",
+      "artist": "國蛋 GorDoN",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-12-12",
+      "theme": "《K21》顏社二十一週年演唱會",
+      "organizer": "顏社企業有限公司",
+      "posterUrl": "https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg"
+    },
+    {
+      "eventId": "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳",
+      "artist": "蛋堡 Soft Lipa",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-12-12",
+      "theme": "《K21》顏社二十一週年演唱會",
+      "organizer": "顏社企業有限公司",
+      "posterUrl": "https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg"
+    },
+    {
+      "eventId": "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳",
+      "artist": "陳嫺靜",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-12-12",
+      "theme": "《K21》顏社二十一週年演唱會",
+      "organizer": "顏社企業有限公司",
+      "posterUrl": "https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg"
+    },
+    {
+      "eventId": "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳",
+      "artist": "趙翊帆",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-12-12",
+      "theme": "《K21》顏社二十一週年演唱會",
+      "organizer": "顏社企業有限公司",
+      "posterUrl": "https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg"
+    },
+    {
+      "eventId": "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳",
+      "artist": "DJ MR.GIN",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-12-12",
+      "theme": "《K21》顏社二十一週年演唱會",
+      "organizer": "顏社企業有限公司",
+      "posterUrl": "https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg"
+    },
+    {
+      "eventId": "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳",
+      "artist": "MISS KO 葛仲珊",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-12-12",
+      "theme": "《K21》顏社二十一週年演唱會",
+      "organizer": "顏社企業有限公司",
+      "posterUrl": "https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg"
+    },
+    {
+      "eventId": "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳",
+      "artist": "PUZZLEMAN",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-12-12",
+      "theme": "《K21》顏社二十一週年演唱會",
+      "organizer": "顏社企業有限公司",
+      "posterUrl": "https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg"
+    },
+    {
+      "eventId": "2026-都市女聲-小球-reset-roots-台北場-2026-12-12-legacy-taipei-傳-音樂展演空間",
+      "artist": "小球（莊鵑瑛）",
+      "venue": "Legacy Taipei 傳 音樂展演空間",
+      "date": "2026-12-12",
+      "theme": "2026 都市女聲：小球《Reset：Roots》台北場",
+      "organizer": "Legacy",
+      "posterUrl": "https://indievox.static.tixcraft.com/images/activity/26_iv04196b4_cfeb4c3d5606f7398264dadfda66f6a2.jpg"
     },
     {
       "eventId": "要去什麼地方-2026台北小巨蛋演唱會-2026-12-12-台北小巨蛋",
@@ -5824,6 +6004,123 @@ window.LIVIBE_DATA = {
       "posterUrl": "https://doqvf81n9htmm.cloudfront.net/data/abbiechiu_410/801149713_1065204716402828_5023536891837978393_n.jpg"
     },
     {
+      "eventId": "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳",
+      "artist": "方品融 Pearl Fang",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-12-13",
+      "theme": "《K21》顏社二十一週年演唱會",
+      "organizer": "顏社企業有限公司",
+      "posterUrl": "https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg"
+    },
+    {
+      "eventId": "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳",
+      "artist": "李英宏 aka DJ Didilong",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-12-13",
+      "theme": "《K21》顏社二十一週年演唱會",
+      "organizer": "顏社企業有限公司",
+      "posterUrl": "https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg"
+    },
+    {
+      "eventId": "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳",
+      "artist": "李權哲",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-12-13",
+      "theme": "《K21》顏社二十一週年演唱會",
+      "organizer": "顏社企業有限公司",
+      "posterUrl": "https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg"
+    },
+    {
+      "eventId": "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳",
+      "artist": "夜貓組",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-12-13",
+      "theme": "《K21》顏社二十一週年演唱會",
+      "organizer": "顏社企業有限公司",
+      "posterUrl": "https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg"
+    },
+    {
+      "eventId": "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳",
+      "artist": "迪拉 Dela",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-12-13",
+      "theme": "《K21》顏社二十一週年演唱會",
+      "organizer": "顏社企業有限公司",
+      "posterUrl": "https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg"
+    },
+    {
+      "eventId": "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳",
+      "artist": "國蛋 GorDoN",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-12-13",
+      "theme": "《K21》顏社二十一週年演唱會",
+      "organizer": "顏社企業有限公司",
+      "posterUrl": "https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg"
+    },
+    {
+      "eventId": "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳",
+      "artist": "蛋堡 Soft Lipa",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-12-13",
+      "theme": "《K21》顏社二十一週年演唱會",
+      "organizer": "顏社企業有限公司",
+      "posterUrl": "https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg"
+    },
+    {
+      "eventId": "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳",
+      "artist": "陳嫺靜",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-12-13",
+      "theme": "《K21》顏社二十一週年演唱會",
+      "organizer": "顏社企業有限公司",
+      "posterUrl": "https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg"
+    },
+    {
+      "eventId": "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳",
+      "artist": "趙翊帆",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-12-13",
+      "theme": "《K21》顏社二十一週年演唱會",
+      "organizer": "顏社企業有限公司",
+      "posterUrl": "https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg"
+    },
+    {
+      "eventId": "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳",
+      "artist": "DJ MR.GIN",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-12-13",
+      "theme": "《K21》顏社二十一週年演唱會",
+      "organizer": "顏社企業有限公司",
+      "posterUrl": "https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg"
+    },
+    {
+      "eventId": "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳",
+      "artist": "MISS KO 葛仲珊",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-12-13",
+      "theme": "《K21》顏社二十一週年演唱會",
+      "organizer": "顏社企業有限公司",
+      "posterUrl": "https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg"
+    },
+    {
+      "eventId": "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳",
+      "artist": "PUZZLEMAN",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2026-12-13",
+      "theme": "《K21》顏社二十一週年演唱會",
+      "organizer": "顏社企業有限公司",
+      "posterUrl": "https://www.tmc.taipei/files/1785229155jWpgJrhGaN.jpg"
+    },
+    {
+      "eventId": "周治平-有一首歌-演唱會-台北場-2026-12-13-legacy-taipei-傳-音樂展演空間",
+      "artist": "周治平",
+      "venue": "Legacy Taipei 傳 音樂展演空間",
+      "date": "2026-12-13",
+      "theme": "周治平「有一首歌」演唱會 台北場",
+      "organizer": "未提供",
+      "posterUrl": "https://indievox.static.tixcraft.com/images/activity/26_iv0423082_91b7180281a330643e547a37d4e3aee2.jpg"
+    },
+    {
       "eventId": "要去什麼地方-2026台北小巨蛋演唱會-2026-12-12-台北小巨蛋",
       "artist": "田馥甄 (Hebe)",
       "venue": "台北小巨蛋",
@@ -5851,6 +6148,24 @@ window.LIVIBE_DATA = {
       "posterUrl": "https://www-ws.gov.taipei/001/Upload/617/relpic/28176/9713720/7bba5940-80f8-48f0-9be5-17017b4b3fce.jpg"
     },
     {
+      "eventId": "dear-you-live-tour-2026-12-17-legacy-tera",
+      "artist": "宇宙人",
+      "venue": "Legacy TERA",
+      "date": "2026-12-17",
+      "theme": "《Dear You》Live Tour",
+      "organizer": "相信音樂 / 相遇音樂",
+      "posterUrl": "https://static.tixcraft.com/images/activity/26_cosmos_a9df82e8d98ce95d2a422ee8b6b36379.jpg"
+    },
+    {
+      "eventId": "dear-you-live-tour-2026-12-17-legacy-tera",
+      "artist": "宇宙人",
+      "venue": "Legacy TERA",
+      "date": "2026-12-18",
+      "theme": "《Dear You》Live Tour",
+      "organizer": "相信音樂 / 相遇音樂",
+      "posterUrl": "https://static.tixcraft.com/images/activity/26_cosmos_a9df82e8d98ce95d2a422ee8b6b36379.jpg"
+    },
+    {
       "eventId": "要去什麼地方-2026台北小巨蛋演唱會-2026-12-12-台北小巨蛋",
       "artist": "田馥甄 (Hebe)",
       "venue": "台北小巨蛋",
@@ -5860,6 +6175,24 @@ window.LIVIBE_DATA = {
       "posterUrl": "https://www-ws.gov.taipei/001/Upload/617/relpic/28176/9713720/7bba5940-80f8-48f0-9be5-17017b4b3fce.jpg"
     },
     {
+      "eventId": "若無你我欲去佗位-限定專場-2026-12-19-legacy-taipei-傳-音樂展演空間",
+      "artist": "黃奇斌",
+      "venue": "Legacy Taipei 傳 音樂展演空間",
+      "date": "2026-12-19",
+      "theme": "《若無你我欲去佗位》限定專場",
+      "organizer": "大可文武",
+      "posterUrl": "https://ticket.ibon.com.tw/image/ActivityImage/ActivityImage_2If0asp7UKdT0jLA1tRuRrI6lVNWBU.jpg"
+    },
+    {
+      "eventId": "2026-2027-doh-kyung-soo-concert-tour-day-off-in-kaohsiung-2026-12-19-高雄流行音樂中心-海音館",
+      "artist": "都敬秀 (DOH KYUNG SOO)",
+      "venue": "高雄流行音樂中心 海音館",
+      "date": "2026-12-19",
+      "theme": "2026－2027 DOH KYUNG SOO CONCERT TOUR ［DAY OFF］ IN KAOHSIUNG",
+      "organizer": "D-SHOW TAIWAN",
+      "posterUrl": "https://kpmc.com.tw/wp-content/uploads/2026/11/2026-DO-in-KAOHSIUNG_KPMC_%E5%AE%98%E7%B6%B2%E6%B4%BB%E5%8B%95%E5%BF%AB%E8%A8%8A_H_1920-1080.jpg"
+    },
+    {
       "eventId": "要去什麼地方-2026台北小巨蛋演唱會-2026-12-12-台北小巨蛋",
       "artist": "田馥甄 (Hebe)",
       "venue": "台北小巨蛋",
@@ -5867,6 +6200,15 @@ window.LIVIBE_DATA = {
       "theme": "要去什麼地方 2026台北小巨蛋演唱會",
       "organizer": "樂來樂好有限公司 / 何樂音樂有限公司",
       "posterUrl": "https://www-ws.gov.taipei/001/Upload/617/relpic/28176/9713720/7bba5940-80f8-48f0-9be5-17017b4b3fce.jpg"
+    },
+    {
+      "eventId": "subaru-shibutani-30th-anniversary-asia-tour-2026-in-taipei-2026-12-19-billboard-live-taipei",
+      "artist": "渋谷すばる (SUBARU SHIBUTANI)",
+      "venue": "Billboard Live TAIPEI",
+      "date": "2026-12-19",
+      "theme": "SUBARU SHIBUTANI 30th Anniversary Asia Tour 2026 in TAIPEI",
+      "organizer": "Billboard Live TAIPEI",
+      "posterUrl": "https://assets.kktix.io/upload_images/598259/36ce85a40d9e2b77_original.png"
     },
     {
       "eventId": "t-o-p-pre-studio-2026-in-kaohsiung-2026-12-19-高雄巨蛋",
@@ -5878,6 +6220,15 @@ window.LIVIBE_DATA = {
       "posterUrl": "https://static.tixcraft.com/images/activity/26_topkh_0df123f2254ffe7127fdd04ab22823d0.jpg"
     },
     {
+      "eventId": "2026-2027-doh-kyung-soo-concert-tour-day-off-in-kaohsiung-2026-12-19-高雄流行音樂中心-海音館",
+      "artist": "都敬秀 (DOH KYUNG SOO)",
+      "venue": "高雄流行音樂中心 海音館",
+      "date": "2026-12-20",
+      "theme": "2026－2027 DOH KYUNG SOO CONCERT TOUR ［DAY OFF］ IN KAOHSIUNG",
+      "organizer": "D-SHOW TAIWAN",
+      "posterUrl": "https://kpmc.com.tw/wp-content/uploads/2026/11/2026-DO-in-KAOHSIUNG_KPMC_%E5%AE%98%E7%B6%B2%E6%B4%BB%E5%8B%95%E5%BF%AB%E8%A8%8A_H_1920-1080.jpg"
+    },
+    {
       "eventId": "要去什麼地方-2026台北小巨蛋演唱會-2026-12-12-台北小巨蛋",
       "artist": "田馥甄 (Hebe)",
       "venue": "台北小巨蛋",
@@ -5885,6 +6236,15 @@ window.LIVIBE_DATA = {
       "theme": "要去什麼地方 2026台北小巨蛋演唱會",
       "organizer": "樂來樂好有限公司 / 何樂音樂有限公司",
       "posterUrl": "https://www-ws.gov.taipei/001/Upload/617/relpic/28176/9713720/7bba5940-80f8-48f0-9be5-17017b4b3fce.jpg"
+    },
+    {
+      "eventId": "subaru-shibutani-30th-anniversary-asia-tour-2026-in-taipei-2026-12-19-billboard-live-taipei",
+      "artist": "渋谷すばる (SUBARU SHIBUTANI)",
+      "venue": "Billboard Live TAIPEI",
+      "date": "2026-12-20",
+      "theme": "SUBARU SHIBUTANI 30th Anniversary Asia Tour 2026 in TAIPEI",
+      "organizer": "Billboard Live TAIPEI",
+      "posterUrl": "https://assets.kktix.io/upload_images/598259/36ce85a40d9e2b77_original.png"
     },
     {
       "eventId": "我現在又在想你了-missing-you-all-over-again-巡迴演唱會-2026-12-26-台北流行音樂中心-表演廳",
@@ -5914,6 +6274,24 @@ window.LIVIBE_DATA = {
       "posterUrl": "https://kpmc.com.tw/wp-content/uploads/2026/09/Moon-2_KAO-RGB-OL_1920s.jpg"
     },
     {
+      "eventId": "d-w-2026-健-康演唱會-in-kaohsiung-2026-12-27-高雄流行音樂中心-海音館",
+      "artist": "張衞健 (Dicky Cheung)",
+      "venue": "高雄流行音樂中心 海音館",
+      "date": "2026-12-27",
+      "theme": "D＆W 2026 健．康演唱會 IN KAOHSIUNG",
+      "organizer": "映礫娛樂 hEhA Music",
+      "posterUrl": "https://kpmc.com.tw/wp-content/uploads/2026/11/%E9%9B%BB%E5%AD%90%E7%9C%8B%E6%9D%BF1920x1080-scaled.jpg"
+    },
+    {
+      "eventId": "d-w-2026-健-康演唱會-in-kaohsiung-2026-12-27-高雄流行音樂中心-海音館",
+      "artist": "蘇永康 (William So)",
+      "venue": "高雄流行音樂中心 海音館",
+      "date": "2026-12-27",
+      "theme": "D＆W 2026 健．康演唱會 IN KAOHSIUNG",
+      "organizer": "映礫娛樂 hEhA Music",
+      "posterUrl": "https://kpmc.com.tw/wp-content/uploads/2026/11/%E9%9B%BB%E5%AD%90%E7%9C%8B%E6%9D%BF1920x1080-scaled.jpg"
+    },
+    {
       "eventId": "mr-children-tour-2026-saturday-in-the-park-2026-12-26-台北小巨蛋",
       "artist": "Mr.Children",
       "venue": "台北小巨蛋",
@@ -5921,6 +6299,51 @@ window.LIVIBE_DATA = {
       "theme": "Mr.Children Tour 2026 “Saturday in the Park”",
       "organizer": "雅慕斯娛樂股份有限公司",
       "posterUrl": "https://www-ws.gov.taipei/001/Upload/617/relpic/28176/9716413/baebf606-ce09-4683-b954-43e954546cc1.jpg"
+    },
+    {
+      "eventId": "陳昇2027跨年演唱會-寂靜之喧嘩-2026-12-31-ticc-台北國際會議中心",
+      "artist": "陳昇",
+      "venue": "TICC 台北國際會議中心",
+      "date": "2026-12-31",
+      "theme": "陳昇2027跨年演唱會《寂靜之喧嘩》",
+      "organizer": "宜辰整合行銷",
+      "posterUrl": "https://assets.kktix.io/upload_images/597755/b4099e31c6a5abec_original.jpg"
+    },
+    {
+      "eventId": "dear-you-live-tour-2027-01-01-高雄流行音樂中心-live-warehouse",
+      "artist": "宇宙人",
+      "venue": "高雄流行音樂中心 LIVE WAREHOUSE",
+      "date": "2027-01-01",
+      "theme": "《Dear You》Live Tour",
+      "organizer": "相信音樂 / 相遇音樂",
+      "posterUrl": "https://static.tixcraft.com/images/activity/26_cosmos_a9df82e8d98ce95d2a422ee8b6b36379.jpg"
+    },
+    {
+      "eventId": "dear-you-live-tour-2027-01-01-高雄流行音樂中心-live-warehouse",
+      "artist": "宇宙人",
+      "venue": "高雄流行音樂中心 LIVE WAREHOUSE",
+      "date": "2027-01-02",
+      "theme": "《Dear You》Live Tour",
+      "organizer": "相信音樂 / 相遇音樂",
+      "posterUrl": "https://static.tixcraft.com/images/activity/26_cosmos_a9df82e8d98ce95d2a422ee8b6b36379.jpg"
+    },
+    {
+      "eventId": "2027-artms-world-tour-art-of-blue-blood-in-taipei-2027-01-03-zepp-new-taipei",
+      "artist": "ARTMS",
+      "venue": "Zepp New Taipei",
+      "date": "2027-01-03",
+      "theme": "2027 ARTMS World Tour <Art of BLUE BLOOD> in TAIPEI",
+      "organizer": "韓韻娛樂",
+      "posterUrl": "https://static.tixcraft.com/images/activity/27_artms_b6feef1ab8faff71cb77488f9db7258c.jpg"
+    },
+    {
+      "eventId": "你情我願-演唱會-台北站-2027-01-08-clapper-studio",
+      "artist": "Novel Fergus",
+      "venue": "Clapper Studio",
+      "date": "2027-01-08",
+      "theme": "《你情我願》演唱會－台北站",
+      "organizer": "Live Nation Taiwan",
+      "posterUrl": "https://static.tixcraft.com/images/activity/27_fergus_f48d09ae662fee1b1793b30957f71e51.jpg"
     },
     {
       "eventId": "boynextdoor-tour-knock-on-vol-2-in-taipei-2027-01-08-國立體育大學綜合體育館-林口體育館",
@@ -5932,6 +6355,33 @@ window.LIVIBE_DATA = {
       "posterUrl": "https://static.tixcraft.com/images/activity/27_bnd_e1220e912eb315e297435ad42a16aa43.jpg"
     },
     {
+      "eventId": "jeonghan-x-joshua-journey-into-dreaming-taipei-2027-01-08-台北小巨蛋",
+      "artist": "JEONGHAN",
+      "venue": "台北小巨蛋",
+      "date": "2027-01-08",
+      "theme": "JEONGHAN X JOSHUA JOURNEY INTO [DREAMING] - TAIPEI",
+      "organizer": "未提供",
+      "posterUrl": "https://www-ws.gov.taipei/001/Upload/617/relpic/28176/9751434/3e48ec6d-f66a-4014-8c61-9f379e2c3f2d.jpg"
+    },
+    {
+      "eventId": "jeonghan-x-joshua-journey-into-dreaming-taipei-2027-01-08-台北小巨蛋",
+      "artist": "JOSHUA",
+      "venue": "台北小巨蛋",
+      "date": "2027-01-08",
+      "theme": "JEONGHAN X JOSHUA JOURNEY INTO [DREAMING] - TAIPEI",
+      "organizer": "未提供",
+      "posterUrl": "https://www-ws.gov.taipei/001/Upload/617/relpic/28176/9751434/3e48ec6d-f66a-4014-8c61-9f379e2c3f2d.jpg"
+    },
+    {
+      "eventId": "在這裡-century-世界巡迴演唱會-2027-01-09-高雄巨蛋",
+      "artist": "告五人 (Accusefive)",
+      "venue": "高雄巨蛋",
+      "date": "2027-01-09",
+      "theme": "《在這裡 @century》世界巡迴演唱會",
+      "organizer": "相信音樂",
+      "posterUrl": "https://static.tixcraft.com/images/activity/27_afkh_7a4b8e0222ee600495e11ca64c2c5b06.png"
+    },
+    {
       "eventId": "boynextdoor-tour-knock-on-vol-2-in-taipei-2027-01-08-國立體育大學綜合體育館-林口體育館",
       "artist": "BOYNEXTDOOR",
       "venue": "國立體育大學綜合體育館 (林口體育館)",
@@ -5939,6 +6389,33 @@ window.LIVIBE_DATA = {
       "theme": "BOYNEXTDOOR TOUR ‘KNOCK ON Vol.2’ IN TAIPEI",
       "organizer": "遠雄創藝",
       "posterUrl": "https://static.tixcraft.com/images/activity/27_bnd_e1220e912eb315e297435ad42a16aa43.jpg"
+    },
+    {
+      "eventId": "jeonghan-x-joshua-journey-into-dreaming-taipei-2027-01-08-台北小巨蛋",
+      "artist": "JEONGHAN",
+      "venue": "台北小巨蛋",
+      "date": "2027-01-09",
+      "theme": "JEONGHAN X JOSHUA JOURNEY INTO [DREAMING] - TAIPEI",
+      "organizer": "未提供",
+      "posterUrl": "https://www-ws.gov.taipei/001/Upload/617/relpic/28176/9751434/3e48ec6d-f66a-4014-8c61-9f379e2c3f2d.jpg"
+    },
+    {
+      "eventId": "jeonghan-x-joshua-journey-into-dreaming-taipei-2027-01-08-台北小巨蛋",
+      "artist": "JOSHUA",
+      "venue": "台北小巨蛋",
+      "date": "2027-01-09",
+      "theme": "JEONGHAN X JOSHUA JOURNEY INTO [DREAMING] - TAIPEI",
+      "organizer": "未提供",
+      "posterUrl": "https://www-ws.gov.taipei/001/Upload/617/relpic/28176/9751434/3e48ec6d-f66a-4014-8c61-9f379e2c3f2d.jpg"
+    },
+    {
+      "eventId": "在這裡-century-世界巡迴演唱會-2027-01-09-高雄巨蛋",
+      "artist": "告五人 (Accusefive)",
+      "venue": "高雄巨蛋",
+      "date": "2027-01-10",
+      "theme": "《在這裡 @century》世界巡迴演唱會",
+      "organizer": "相信音樂",
+      "posterUrl": "https://static.tixcraft.com/images/activity/27_afkh_7a4b8e0222ee600495e11ca64c2c5b06.png"
     },
     {
       "eventId": "boynextdoor-tour-knock-on-vol-2-in-taipei-2027-01-08-國立體育大學綜合體育館-林口體育館",
@@ -5950,6 +6427,42 @@ window.LIVIBE_DATA = {
       "posterUrl": "https://static.tixcraft.com/images/activity/27_bnd_e1220e912eb315e297435ad42a16aa43.jpg"
     },
     {
+      "eventId": "cravity-concert-sonorous-in-taipei-2027-01-10-ticc-台北國際會議中心",
+      "artist": "CRAVITY",
+      "venue": "TICC 台北國際會議中心",
+      "date": "2027-01-10",
+      "theme": "CRAVITY CONCERT〈SONOROUS〉IN TAIPEI",
+      "organizer": "未提供",
+      "posterUrl": "https://imgs2.utiki.com.tw/Data/KHAM/Images/UTK2401/P1ILLIF0_Large.JPG?v=202612031113"
+    },
+    {
+      "eventId": "jeonghan-x-joshua-journey-into-dreaming-taipei-2027-01-08-台北小巨蛋",
+      "artist": "JEONGHAN",
+      "venue": "台北小巨蛋",
+      "date": "2027-01-10",
+      "theme": "JEONGHAN X JOSHUA JOURNEY INTO [DREAMING] - TAIPEI",
+      "organizer": "未提供",
+      "posterUrl": "https://www-ws.gov.taipei/001/Upload/617/relpic/28176/9751434/3e48ec6d-f66a-4014-8c61-9f379e2c3f2d.jpg"
+    },
+    {
+      "eventId": "jeonghan-x-joshua-journey-into-dreaming-taipei-2027-01-08-台北小巨蛋",
+      "artist": "JOSHUA",
+      "venue": "台北小巨蛋",
+      "date": "2027-01-10",
+      "theme": "JEONGHAN X JOSHUA JOURNEY INTO [DREAMING] - TAIPEI",
+      "organizer": "未提供",
+      "posterUrl": "https://www-ws.gov.taipei/001/Upload/617/relpic/28176/9751434/3e48ec6d-f66a-4014-8c61-9f379e2c3f2d.jpg"
+    },
+    {
+      "eventId": "kard-2027-world-tour-now-here-in-taipei-2027-01-10-zepp-new-taipei",
+      "artist": "KARD",
+      "venue": "Zepp New Taipei",
+      "date": "2027-01-10",
+      "theme": "KARD 2027 WORLD TOUR ‘NOW HERE’ IN TAIPEI",
+      "organizer": "歐妮娛樂",
+      "posterUrl": "https://static.tixcraft.com/images/activity/27_kard_9e1e046a6c4ba1ecf423a97278ea2ed9.jpg"
+    },
+    {
       "eventId": "against-the-current-till-death-back-tour-2027-01-15-ticc-台北國際會議中心",
       "artist": "Against The Current",
       "venue": "TICC 台北國際會議中心",
@@ -5959,6 +6472,15 @@ window.LIVIBE_DATA = {
       "posterUrl": "https://dynamicmedia.livenationinternational.com/n/v/p/99c5cb5b-e877-478c-81e7-3104952f4ba3.jpg?format=webp&width=1920&quality=75"
     },
     {
+      "eventId": "three-in-love-演唱會2027-台北站-2027-01-16-台北小巨蛋",
+      "artist": "草蜢",
+      "venue": "台北小巨蛋",
+      "date": "2027-01-16",
+      "theme": "THREE IN LOVE 演唱會2027-台北站",
+      "organizer": "寬魚國際",
+      "posterUrl": "https://www-ws.gov.taipei/001/Upload/617/relpic/28176/9720762/3d80cf9d-52c9-4a4a-94b5-f16c70b3681b.jpg"
+    },
+    {
       "eventId": "blue-25th-anniversary-tour-in-kaohsiung-2027-01-17-高雄流行音樂中心-海音館",
       "artist": "Blue",
       "venue": "高雄流行音樂中心 海音館",
@@ -5966,6 +6488,33 @@ window.LIVIBE_DATA = {
       "theme": "Blue 25th Anniversary Tour in Kaohsiung",
       "organizer": "Live Nation Taiwan",
       "posterUrl": "https://static.tixcraft.com/images/activity/27_bluekh_72d09c0d27391fdc02012d43ff037786.jpg"
+    },
+    {
+      "eventId": "three-in-love-演唱會2027-台北站-2027-01-16-台北小巨蛋",
+      "artist": "草蜢",
+      "venue": "台北小巨蛋",
+      "date": "2027-01-17",
+      "theme": "THREE IN LOVE 演唱會2027-台北站",
+      "organizer": "寬魚國際",
+      "posterUrl": "https://www-ws.gov.taipei/001/Upload/617/relpic/28176/9720762/3d80cf9d-52c9-4a4a-94b5-f16c70b3681b.jpg"
+    },
+    {
+      "eventId": "我想你會變成20這樣都是我害的-演唱會-2027-01-23-台北流行音樂中心-表演廳",
+      "artist": "TIZZY BAC",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2027-01-23",
+      "theme": "《我想你會變成20這樣都是我害的》演唱會",
+      "organizer": "相信音樂 / 相遇音樂",
+      "posterUrl": "https://static.tixcraft.com/images/activity/field/27_tizzybac_fe97a4720f271b8fc0147bcbb9de890f.jpg"
+    },
+    {
+      "eventId": "nct-wish-2nd-concert-tour-into-the-wish-face-our-wish-in-kaohsiung-2027-01-23-高雄巨蛋",
+      "artist": "NCT WISH",
+      "venue": "高雄巨蛋",
+      "date": "2027-01-23",
+      "theme": "NCT WISH 2nd CONCERT TOUR 'INTO THE WISH : Face Our WISH' IN KAOHSIUNG",
+      "organizer": "未提供",
+      "posterUrl": "https://phinf.wevpstatic.net/MjAyNjEwMTJfMTUw/MDAxNzkxNzk1ODM1OTkx.1_IH-0ohl0_Jav1mSV6dOy-VOU0GS7Vaey3pjYjTe9Eg.LYN6_Ahyln1Lnl7x7ed_ij7L47XnRA_U8UmYtBHpXccg.JPEG/9b9f3bc9-775d-4328-8310-f3ba31f017e4.jpeg?type=w670"
     },
     {
       "eventId": "maroon-5-asia-2027-in-kaohsiung-2027-01-24-高雄國家體育場",
@@ -6004,6 +6553,60 @@ window.LIVIBE_DATA = {
       "posterUrl": "https://www.kaoarena.com.tw/Uploads/ReservationImg/639200886320071346.jpg"
     },
     {
+      "eventId": "dear-you-live-tour-2027-02-13-legacy-taichung",
+      "artist": "宇宙人",
+      "venue": "Legacy Taichung",
+      "date": "2027-02-13",
+      "theme": "《Dear You》Live Tour",
+      "organizer": "相信音樂 / 相遇音樂",
+      "posterUrl": "https://static.tixcraft.com/images/activity/26_cosmos_a9df82e8d98ce95d2a422ee8b6b36379.jpg"
+    },
+    {
+      "eventId": "2027-rbw-family-concert-in-taipei-2027-02-13-國立體育大學綜合體育館-林口體育館",
+      "artist": "RBW Family",
+      "venue": "國立體育大學綜合體育館 (林口體育館)",
+      "date": "2027-02-13",
+      "theme": "2027 RBW Family Concert in Taipei",
+      "organizer": "未提供",
+      "posterUrl": "https://imgs2.utiki.com.tw/Data/KHAM/Images/UTK2401/P1IPU91I_Large.JPG?v=202612031113"
+    },
+    {
+      "eventId": "dear-you-live-tour-2027-02-13-legacy-taichung",
+      "artist": "宇宙人",
+      "venue": "Legacy Taichung",
+      "date": "2027-02-14",
+      "theme": "《Dear You》Live Tour",
+      "organizer": "相信音樂 / 相遇音樂",
+      "posterUrl": "https://static.tixcraft.com/images/activity/26_cosmos_a9df82e8d98ce95d2a422ee8b6b36379.jpg"
+    },
+    {
+      "eventId": "the-wildworld-tour-2027-02-14-桃園會展中心",
+      "artist": "KATSEYE",
+      "venue": "桃園會展中心",
+      "date": "2027-02-14",
+      "theme": "THE WILDWORLD TOUR",
+      "organizer": "Live Nation Taiwan",
+      "posterUrl": "https://static.tixcraft.com/images/activity/27_katseye_c4776beeaf16ae7af0cb1101a5301e8b.jpg"
+    },
+    {
+      "eventId": "nexz-1st-asia-tour-saucin-the-world-in-taipei-2027-02-20-zepp-new-taipei",
+      "artist": "NEXZ",
+      "venue": "Zepp New Taipei",
+      "date": "2027-02-20",
+      "theme": "NEXZ 1ST ASIA TOUR <SAUCIN' THE WORLD> IN TAIPEI",
+      "organizer": "Live Nation Taiwan",
+      "posterUrl": "https://static.tixcraft.com/images/activity/27_nexz_697f12a9fa15a3785242fcfb50523f50.jpg"
+    },
+    {
+      "eventId": "提芬妮-40週年精選金曲台北演唱會-2027-02-21-westar",
+      "artist": "Tiffany（提芬妮）",
+      "venue": "WESTAR",
+      "date": "2027-02-21",
+      "theme": "提芬妮 40週年精選金曲台北演唱會",
+      "organizer": "創造精彩人生 / 摩得娛樂",
+      "posterUrl": "https://assets.kktix.io/upload_images/599050/739102f14cbf4836_original.png"
+    },
+    {
       "eventId": "freya-skye-stars-align-tour-2027-02-22-zepp-new-taipei",
       "artist": "Freya Skye",
       "venue": "Zepp New Taipei",
@@ -6013,6 +6616,150 @@ window.LIVIBE_DATA = {
       "posterUrl": "https://dynamicmedia.livenationinternational.com/i/i/m/f58e223c-4b55-466f-8087-525995e96214.jpg?format=webp&width=1920&quality=75"
     },
     {
+      "eventId": "2027-好想好好愛周蕙-高雄巨蛋-演唱會-2027-02-27-高雄巨蛋",
+      "artist": "周蕙",
+      "venue": "高雄巨蛋",
+      "date": "2027-02-27",
+      "theme": "2027 好想好好愛周蕙 高雄巨蛋 演唱會",
+      "organizer": "未提供",
+      "posterUrl": "https://imgs2.utiki.com.tw/Data/KHAM/Images/UTK2401/P1HHC9R0_Large.JPG?v=202612031113"
+    },
+    {
+      "eventId": "2027-j-y-park-concert-wet-in-taipei-2027-02-27-ticc-台北國際會議中心",
+      "artist": "J.Y. PARK",
+      "venue": "TICC 台北國際會議中心",
+      "date": "2027-02-27",
+      "theme": "2027 J.Y. PARK CONCERT ＜WET＞ IN TAIPEI",
+      "organizer": "未提供",
+      "posterUrl": "https://static.tixcraft.com/images/activity/27_jypark_15aaea4ca9095a5c9bd4e6f3be821867.jpg"
+    },
+    {
+      "eventId": "bigbang-2026-2027-world-tour-xx-cosmos-in-kaohsiung-2027-02-27-高雄國家體育場",
+      "artist": "BIGBANG",
+      "venue": "高雄國家體育場",
+      "date": "2027-02-27",
+      "theme": "BIGBANG 2026–2027 WORLD TOUR〈XX：COSMOS〉IN KAOHSIUNG",
+      "organizer": "未提供",
+      "posterUrl": "https://imgs2.utiki.com.tw/Data/KHAM/Images/UTK2401/P1EMCIC6_Large.JPG?v=202612092115"
+    },
+    {
+      "eventId": "bigbang-2026-2027-world-tour-xx-cosmos-in-kaohsiung-2027-02-27-高雄國家體育場",
+      "artist": "BIGBANG",
+      "venue": "高雄國家體育場",
+      "date": "2027-02-28",
+      "theme": "BIGBANG 2026–2027 WORLD TOUR〈XX：COSMOS〉IN KAOHSIUNG",
+      "organizer": "未提供",
+      "posterUrl": "https://imgs2.utiki.com.tw/Data/KHAM/Images/UTK2401/P1EMCIC6_Large.JPG?v=202612092115"
+    },
+    {
+      "eventId": "damien-rice-o-25th-anniversary-tour-taipei-2027-03-03-legacy-tera",
+      "artist": "Damien Rice",
+      "venue": "Legacy TERA",
+      "date": "2027-03-03",
+      "theme": "Damien Rice ‘O’ 25th Anniversary tour - Taipei",
+      "organizer": "未提供",
+      "posterUrl": "https://static.tixcraft.com/images/activity/27_damien_9fa3c24875633e7385503b868b9eb612.jpg"
+    },
+    {
+      "eventId": "glay-taipei-live-2027-exofire-2027-03-06-台北流行音樂中心-表演廳",
+      "artist": "GLAY",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2027-03-06",
+      "theme": "GLAY Taipei LIVE 2027 “EXOFIRE”",
+      "organizer": "未提供",
+      "posterUrl": "https://static.tixcraft.com/images/activity/27_glay_ea221a221a594a253bb018fb07e41f2b.jpg"
+    },
+    {
+      "eventId": "l-arc-en-ciel-35th-l-anniversary-tour-beyond-in-taipei-2027-03-06-台北小巨蛋",
+      "artist": "L’Arc-en-Ciel",
+      "venue": "台北小巨蛋",
+      "date": "2027-03-06",
+      "theme": "L’Arc-en-Ciel 35th L’Anniversary TOUR -BEYOND- in TAIPEI",
+      "organizer": "Live Nation Taiwan",
+      "posterUrl": "https://static.tixcraft.com/images/activity/27_35thanniv_91f8088130d44659529dff02be48ba68.jpg"
+    },
+    {
+      "eventId": "tomorrow-x-together-world-tour-steal-the-wind-in-kaohsiung-2027-03-06-高雄巨蛋",
+      "artist": "TOMORROW X TOGETHER",
+      "venue": "高雄巨蛋",
+      "date": "2027-03-06",
+      "theme": "TOMORROW X TOGETHER WORLD TOUR <STEAL THE WIND> IN KAOHSIUNG",
+      "organizer": "遠雄創藝",
+      "posterUrl": "https://static.tixcraft.com/images/activity/27_txtkh_569a48d5a099fbe5edbebf9f2d0afdb8.jpg"
+    },
+    {
+      "eventId": "glay-taipei-live-2027-exofire-2027-03-06-台北流行音樂中心-表演廳",
+      "artist": "GLAY",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2027-03-07",
+      "theme": "GLAY Taipei LIVE 2027 “EXOFIRE”",
+      "organizer": "未提供",
+      "posterUrl": "https://static.tixcraft.com/images/activity/27_glay_ea221a221a594a253bb018fb07e41f2b.jpg"
+    },
+    {
+      "eventId": "l-arc-en-ciel-35th-l-anniversary-tour-beyond-in-taipei-2027-03-06-台北小巨蛋",
+      "artist": "L’Arc-en-Ciel",
+      "venue": "台北小巨蛋",
+      "date": "2027-03-07",
+      "theme": "L’Arc-en-Ciel 35th L’Anniversary TOUR -BEYOND- in TAIPEI",
+      "organizer": "Live Nation Taiwan",
+      "posterUrl": "https://static.tixcraft.com/images/activity/27_35thanniv_91f8088130d44659529dff02be48ba68.jpg"
+    },
+    {
+      "eventId": "tomorrow-x-together-world-tour-steal-the-wind-in-kaohsiung-2027-03-06-高雄巨蛋",
+      "artist": "TOMORROW X TOGETHER",
+      "venue": "高雄巨蛋",
+      "date": "2027-03-07",
+      "theme": "TOMORROW X TOGETHER WORLD TOUR <STEAL THE WIND> IN KAOHSIUNG",
+      "organizer": "遠雄創藝",
+      "posterUrl": "https://static.tixcraft.com/images/activity/27_txtkh_569a48d5a099fbe5edbebf9f2d0afdb8.jpg"
+    },
+    {
+      "eventId": "2027-大港開唱-megaport-festival-2027-03-20-高雄駁二藝術特區",
+      "artist": "多組藝人",
+      "venue": "高雄駁二藝術特區",
+      "date": "2027-03-20",
+      "theme": "2027 大港開唱 Megaport Festival",
+      "organizer": "出日音樂",
+      "posterUrl": "https://static.tixcraft.com/images/activity/27_megaport_e8f4c1689fc9e2f6eb17d0b05a1f0a96.png"
+    },
+    {
+      "eventId": "jang-wooyoung-concert-in-taipei-2027-03-20-zepp-new-taipei",
+      "artist": "Jang Wooyoung",
+      "venue": "Zepp New Taipei",
+      "date": "2027-03-20",
+      "theme": "Jang Wooyoung Concert in Taipei",
+      "organizer": "Live Nation Taiwan",
+      "posterUrl": "https://static.tixcraft.com/images/activity/27_wooyoung_0da705afedafea2062b2d3267483fee3.jpg"
+    },
+    {
+      "eventId": "2027-大港開唱-megaport-festival-2027-03-20-高雄駁二藝術特區",
+      "artist": "多組藝人",
+      "venue": "高雄駁二藝術特區",
+      "date": "2027-03-21",
+      "theme": "2027 大港開唱 Megaport Festival",
+      "organizer": "出日音樂",
+      "posterUrl": "https://static.tixcraft.com/images/activity/27_megaport_e8f4c1689fc9e2f6eb17d0b05a1f0a96.png"
+    },
+    {
+      "eventId": "bryan-adams-bare-bones-2027-03-23-ticc-台北國際會議中心",
+      "artist": "Bryan Adams",
+      "venue": "TICC 台北國際會議中心",
+      "date": "2027-03-23",
+      "theme": "Bryan Adams: Bare Bones",
+      "organizer": "Live Nation Taiwan",
+      "posterUrl": "https://static.tixcraft.com/images/activity/27_barebones_7644391d71c6f21829dd0c87ef93b95a.jpg"
+    },
+    {
+      "eventId": "the-house-of-溫蒂漫步-wendy-wander-2026-2027-asia-tour-in-taipei-2027-03-27-台北流行音樂中心-表演廳",
+      "artist": "溫蒂漫步 Wendy Wander",
+      "venue": "台北流行音樂中心 表演廳",
+      "date": "2027-03-27",
+      "theme": "THE HOUSE OF 溫蒂漫步 Wendy Wander 2026-2027 ASIA TOUR IN TAIPEI",
+      "organizer": "KKLIVE / 睦木文化",
+      "posterUrl": "https://assets.kktix.io/upload_images/598336/02642a440efde6d6_original.jpg"
+    },
+    {
       "eventId": "the-powerlines-tour-2027-04-11-高雄流行音樂中心-海音館",
       "artist": "beabadoobee",
       "venue": "高雄流行音樂中心 海音館",
@@ -6020,6 +6767,33 @@ window.LIVIBE_DATA = {
       "theme": "The Powerlines Tour",
       "organizer": "Live Nation Taiwan",
       "posterUrl": "https://dynamicmedia.livenationinternational.com/z/u/f/8d05629b-3345-42d6-b700-80bfae7c398a.jpg?format=webp&width=1920&quality=75"
+    },
+    {
+      "eventId": "國泰世華銀行-張震嶽-跟著感覺走-2027-台北演唱會-2027-04-17-台北小巨蛋",
+      "artist": "張震嶽",
+      "venue": "台北小巨蛋",
+      "date": "2027-04-16",
+      "theme": "國泰世華銀行 張震嶽「跟著感覺走」2027 台北演唱會",
+      "organizer": "本色音樂 / 滾石唱片",
+      "posterUrl": "https://static.tixcraft.com/images/activity/27_ayalkomod_fae1c32b6cfb0d9e8c0c0bc222173422.png"
+    },
+    {
+      "eventId": "國泰世華銀行-張震嶽-跟著感覺走-2027-台北演唱會-2027-04-17-台北小巨蛋",
+      "artist": "張震嶽",
+      "venue": "台北小巨蛋",
+      "date": "2027-04-17",
+      "theme": "國泰世華銀行 張震嶽「跟著感覺走」2027 台北演唱會",
+      "organizer": "本色音樂 / 滾石唱片",
+      "posterUrl": "https://static.tixcraft.com/images/activity/27_ayalkomod_fae1c32b6cfb0d9e8c0c0bc222173422.png"
+    },
+    {
+      "eventId": "國泰世華銀行-張震嶽-跟著感覺走-2027-台北演唱會-2027-04-17-台北小巨蛋",
+      "artist": "張震嶽",
+      "venue": "台北小巨蛋",
+      "date": "2027-04-18",
+      "theme": "國泰世華銀行 張震嶽「跟著感覺走」2027 台北演唱會",
+      "organizer": "本色音樂 / 滾石唱片",
+      "posterUrl": "https://static.tixcraft.com/images/activity/27_ayalkomod_fae1c32b6cfb0d9e8c0c0bc222173422.png"
     },
     {
       "eventId": "bruno-mars-the-romantic-tour-2027-05-01-高雄國家體育場",
@@ -6038,6 +6812,24 @@ window.LIVIBE_DATA = {
       "theme": "Bruno Mars - The Romantic Tour",
       "organizer": "Live Nation Taiwan",
       "posterUrl": "https://dynamicmedia.livenationinternational.com/n/h/z/8f33f1c3-5a65-4ffa-952f-cf8897228ffd.png?format=webp&width=1920&quality=75"
+    },
+    {
+      "eventId": "the-sickness-the-greatest-hits-2027-05-22-台北南港展覽館一館",
+      "artist": "Disturbed",
+      "venue": "台北南港展覽館一館",
+      "date": "2027-05-22",
+      "theme": "The Sickness & the Greatest Hits",
+      "organizer": "Live Nation Taiwan",
+      "posterUrl": "https://static.tixcraft.com/images/activity/27_disturbed_c59c2360d2e9122df3c042d2150a504d.jpg"
+    },
+    {
+      "eventId": "aina-the-end-live-tour-2027-in-taipei-2027-10-16-ticc-台北國際會議中心",
+      "artist": "AiNA THE END",
+      "venue": "TICC 台北國際會議中心",
+      "date": "2027-10-16",
+      "theme": "AiNA THE END LIVE TOUR 2027 in TAIPEI",
+      "organizer": "未提供",
+      "posterUrl": "https://imgs2.utiki.com.tw/Data/KHAM/Images/UTK2401/P1HVN53S_Large.JPG?v=202612031113"
     }
   ],
   "venueData": {
@@ -8159,6 +8951,535 @@ window.LIVIBE_DATA = {
           ]
         }
       }
+    }
+  },
+  "ticketLinks": {
+    "2026-plave-world-tour-keep-it-manic-in-taipei-2026-10-23-國立體育大學綜合體育館-林口體育館": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/26_plavetp",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "愛火山的人-專場演唱會-2026-11-08-legacy-taipei-傳-音樂展演空間": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/26_vashhsu",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "82club-out-of-control-in-taipei-2026-11-08-clapper-studio": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/26_82major",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "stay-with-the-ocean-i-ll-find-you-asia-tour-2026-2026-11-11-zepp-new-taipei": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/26_yungkai",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "culture-wars-live-in-taipei-2026-2026-11-13-legacy-taipei-傳-音樂展演空間": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/26_cw",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "where-forever-ends-live-concert-2026-2026-11-14-sub-live": {
+      "event": {
+        "url": "https://www.livenation.com.tw/en/event/juice-boy-%E6%89%80%E4%BB%A5%E8%AA%AA%E6%B0%B8%E9%81%A0%E5%A4%9A%E9%95%B7-%E5%8F%B0%E5%8C%97%E6%BC%94%E5%94%B1%E6%9C%83-taipei-tickets-edp1697822",
+        "platform": "Live Nation Taiwan"
+      },
+      "sessions": {}
+    },
+    "malcolm-todd-do-that-again-tour-2026-11-23-ticc-台北國際會議中心": {
+      "event": {
+        "url": "https://www.livenation.com.tw/en/event/malcolm-todd-do-that-again-tour-taipei-tickets-edp1697051",
+        "platform": "Live Nation Taiwan"
+      },
+      "sessions": {}
+    },
+    "2026-le-sserafim-tour-pureflow-in-taipei-2026-11-14-國立體育大學綜合體育館-林口體育館": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/26_lsf",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "bini-signals-world-tour-2026-taipei-2026-11-15-新北市工商展覽中心": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/26_bini",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "wave-to-earth-the-pieces-tour-2026-11-24-ticc-台北國際會議中心": {
+      "event": {
+        "url": "https://www.livenation.com.tw/en/event/wave-to-earth-the-pieces-tour-taipei-tickets-edp1674746",
+        "platform": "Live Nation Taiwan"
+      },
+      "sessions": {}
+    },
+    "young-k-solo-tour-youngest-in-taipei-2026-11-28-ticc-台北國際會議中心": {
+      "event": {
+        "url": "https://www.livenation.com.tw/en/event/young-k-solo-tour-youngest-in-taipei-taipei-tickets-edp1690424",
+        "platform": "Live Nation Taiwan"
+      },
+      "sessions": {}
+    },
+    "f-forever-恆星之城-光年赴約-臺北-限定場演唱會-2026-11-28-台北大巨蛋": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/26_forever",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "domi-jd-beck-who-asked-tour-2026-12-04-clapper-studio": {
+      "event": {
+        "url": "https://www.livenation.com.tw/event/domi-and-jd-beck-who-asked-tour-taipei-tickets-edp1689630",
+        "platform": "Live Nation Taiwan"
+      },
+      "sessions": {}
+    },
+    "brb-half-lives-tour-2026-12-05-clapper-studio": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/26_brb",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "ashin-a-live-阿信-創作現場-不見不散-2026-12-06-台北小巨蛋": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/26_ashin",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "fkj-tyber-tour-in-taipei-2026-12-08-zepp-new-taipei": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/26_fkj",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "slowdive-2026-live-in-taipei-2026-12-10-zepp-new-taipei": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/26_slowdive",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "k21-顏社二十一週年演唱會-2026-12-12-台北流行音樂中心-表演廳": {
+      "event": {
+        "url": "https://kaoinc.kktix.cc/events/kiorfd",
+        "platform": "KKTIX"
+      },
+      "sessions": {}
+    },
+    "要去什麼地方-2026台北小巨蛋演唱會-2026-12-12-台北小巨蛋": {
+      "event": {
+        "url": "https://ticketplus.com.tw/activity/af2bd66d8fe65d78963cbb5bdc85771c",
+        "platform": "Ticket Plus 遠大售票"
+      },
+      "sessions": {}
+    },
+    "t-o-p-pre-studio-2026-in-kaohsiung-2026-12-19-高雄巨蛋": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/26_topkh",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "2026-2027-doh-kyung-soo-concert-tour-day-off-in-kaohsiung-2026-12-19-高雄流行音樂中心-海音館": {
+      "event": {
+        "url": "https://ticket.ibon.com.tw/ActivityInfo/Details/39978",
+        "platform": "ibon 售票"
+      },
+      "sessions": {}
+    },
+    "mr-children-tour-2026-saturday-in-the-park-2026-12-26-台北小巨蛋": {
+      "event": {
+        "url": "https://ticketplus.com.tw/activity/89a002cbf38b2110c7bbf94e788af178",
+        "platform": "Ticket Plus 遠大售票"
+      },
+      "sessions": {}
+    },
+    "缺與圓之後-inter-phases-高雄演唱會-2026-12-27-高雄流行音樂中心-live-warehouse-大庫": {
+      "event": {
+        "url": "https://walkingmusic.kktix.cc/events/9be3aedc",
+        "platform": "KKTIX"
+      },
+      "sessions": {}
+    },
+    "我現在又在想你了-missing-you-all-over-again-巡迴演唱會-2026-12-26-台北流行音樂中心-表演廳": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/26_gboyswag",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "d-w-2026-健-康演唱會-in-kaohsiung-2026-12-27-高雄流行音樂中心-海音館": {
+      "event": {
+        "url": "https://ticket.ibon.com.tw/ActivityInfo/Details/40037",
+        "platform": "ibon 售票"
+      },
+      "sessions": {}
+    },
+    "stray-kids-world-tour-run-it-in-taipei-2026-12-12-台北大巨蛋": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/26_straykids",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "on-fire-day-2026-高雄巨蛋演唱會-2026-12-12-高雄巨蛋": {
+      "event": {
+        "url": "https://kklivetw.kktix.cc/events/7ed8da97",
+        "platform": "KKTIX"
+      },
+      "sessions": {}
+    },
+    "dear-you-live-tour-2026-12-17-legacy-tera": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/26_cosmos",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "dear-you-live-tour-2027-01-01-高雄流行音樂中心-live-warehouse": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/26_cosmos",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "5-seconds-of-summer-everyone-s-a-star-world-tour-2026-11-25-台北流行音樂中心-表演廳": {
+      "event": {
+        "url": "https://www.livenation.com.tw/en/event/5-seconds-of-summer-everyone-s-a-star-world-tour-taipei-tickets-edp1690391",
+        "platform": "Live Nation Taiwan"
+      },
+      "sessions": {}
+    },
+    "post-malone-presents-the-big-ass-stadium-world-tour-2026-09-19-高雄國家體育場": {
+      "event": {
+        "url": "https://www.livenation.com.tw/en/event/post-malone-presents-the-big-ass-stadium-world-tour-kaohsiung-tickets-edp1664488",
+        "platform": "Live Nation Taiwan"
+      },
+      "sessions": {}
+    },
+    "2027-artms-world-tour-art-of-blue-blood-in-taipei-2027-01-03-zepp-new-taipei": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/27_artms",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "jeonghan-x-joshua-journey-into-dreaming-taipei-2027-01-08-台北小巨蛋": {
+      "event": {
+        "url": "https://ticketplus.com.tw/activity/c28f10dad8b2acf1de5e6aff4051a269",
+        "platform": "Ticket Plus 遠大售票"
+      },
+      "sessions": {}
+    },
+    "你情我願-演唱會-台北站-2027-01-08-clapper-studio": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/27_fergus",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "在這裡-century-世界巡迴演唱會-2027-01-09-高雄巨蛋": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/27_afkh",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "boynextdoor-tour-knock-on-vol-2-in-taipei-2027-01-08-國立體育大學綜合體育館-林口體育館": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/27_bnd",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "blue-25th-anniversary-tour-in-kaohsiung-2027-01-17-高雄流行音樂中心-海音館": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/27_bluekh",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "against-the-current-till-death-back-tour-2027-01-15-ticc-台北國際會議中心": {
+      "event": {
+        "url": "https://www.livenation.com.tw/event/against-the-current-till-death-and-back-tour-taipei-tickets-edp1685117",
+        "platform": "Live Nation Taiwan"
+      },
+      "sessions": {}
+    },
+    "maroon-5-asia-2027-in-kaohsiung-2027-01-24-高雄國家體育場": {
+      "event": {
+        "url": "https://www.livenation.com.tw/en/event/maroon-5-asia-2027-in-kaohsiung-kaohsiung-tickets-edp1689725",
+        "platform": "Live Nation Taiwan"
+      },
+      "sessions": {}
+    },
+    "westlife-25-the-anniversary-world-tour-2027-01-30-高雄巨蛋": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/27_westlife",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "freya-skye-stars-align-tour-2027-02-22-zepp-new-taipei": {
+      "event": {
+        "url": "https://www.livenation.com.tw/en/event/freya-skye-stars-align-tour-taipei-tickets-edp1698820",
+        "platform": "Live Nation Taiwan"
+      },
+      "sessions": {}
+    },
+    "衝突的意義-mastering-溫室雜草專輯發片最大場-2027-01-29-legacy-tera": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/27_easyweeds",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "2026-27-roy-kim-live-tour-r-o-y-in-taipei-2027-01-30-zepp-new-taipei": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/27_roykim",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "the-powerlines-tour-2027-04-11-高雄流行音樂中心-海音館": {
+      "event": {
+        "url": "https://www.livenation.com.tw/event/beabadoobee-the-powerlines-tour-kaohsiung-tickets-edp1703196",
+        "platform": "Live Nation Taiwan"
+      },
+      "sessions": {}
+    },
+    "bryan-adams-bare-bones-2027-03-23-ticc-台北國際會議中心": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/27_barebones",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "three-in-love-演唱會2027-台北站-2027-01-16-台北小巨蛋": {
+      "event": {
+        "url": "https://kwan.kktix.cc/events/2b4874b0",
+        "platform": "KKTIX"
+      },
+      "sessions": {
+        "2027-01-16": {
+          "url": "https://kwan.kktix.cc/events/3jf8es2",
+          "platform": "KKTIX"
+        },
+        "2027-01-17": {
+          "url": "https://kwan.kktix.cc/events/6jg9du5",
+          "platform": "KKTIX"
+        }
+      }
+    },
+    "the-wildworld-tour-2027-02-14-桃園會展中心": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/27_katseye",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "kard-2027-world-tour-now-here-in-taipei-2027-01-10-zepp-new-taipei": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/27_kard",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "我想你會變成20這樣都是我害的-演唱會-2027-01-23-台北流行音樂中心-表演廳": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/27_tizzybac",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "nct-wish-2nd-concert-tour-into-the-wish-face-our-wish-in-kaohsiung-2027-01-23-高雄巨蛋": {
+      "event": {
+        "url": "https://ticket.ibon.com.tw/ActivityInfo/Details/40053",
+        "platform": "ibon 售票"
+      },
+      "sessions": {}
+    },
+    "nexz-1st-asia-tour-saucin-the-world-in-taipei-2027-02-20-zepp-new-taipei": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/27_nexz",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "jang-wooyoung-concert-in-taipei-2027-03-20-zepp-new-taipei": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/27_wooyoung",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "the-sickness-the-greatest-hits-2027-05-22-台北南港展覽館一館": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/27_disturbed",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "bruno-mars-the-romantic-tour-2027-05-01-高雄國家體育場": {
+      "event": {
+        "url": "https://www.livenation.com.tw/event/bruno-mars-the-romantic-tour-kaohsiung-tickets-edp1692984",
+        "platform": "Live Nation Taiwan"
+      },
+      "sessions": {}
+    },
+    "2027-好想好好愛周蕙-高雄巨蛋-演唱會-2027-02-27-高雄巨蛋": {
+      "event": {
+        "url": "https://kham.com.tw/application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1HHC9R0",
+        "platform": "寬宏售票"
+      },
+      "sessions": {}
+    },
+    "國泰世華銀行-張震嶽-跟著感覺走-2027-台北演唱會-2027-04-17-台北小巨蛋": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/27_ayalkomod",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "tomorrow-x-together-world-tour-steal-the-wind-in-kaohsiung-2027-03-06-高雄巨蛋": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/27_txtkh",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "dear-you-live-tour-2027-02-13-legacy-taichung": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/26_cosmos",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "l-arc-en-ciel-35th-l-anniversary-tour-beyond-in-taipei-2027-03-06-台北小巨蛋": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/27_35thanniv",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "glay-taipei-live-2027-exofire-2027-03-06-台北流行音樂中心-表演廳": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/27_glay",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "damien-rice-o-25th-anniversary-tour-taipei-2027-03-03-legacy-tera": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/27_damien",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "2027-j-y-park-concert-wet-in-taipei-2027-02-27-ticc-台北國際會議中心": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/27_jypark",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "2027-大港開唱-megaport-festival-2027-03-20-高雄駁二藝術特區": {
+      "event": {
+        "url": "https://tixcraft.com/activity/detail/27_megaport",
+        "platform": "拓元售票"
+      },
+      "sessions": {}
+    },
+    "cravity-concert-sonorous-in-taipei-2027-01-10-ticc-台北國際會議中心": {
+      "event": {
+        "url": "https://kham.com.tw/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1ILLIF0",
+        "platform": "寬宏售票"
+      },
+      "sessions": {}
+    },
+    "2027-rbw-family-concert-in-taipei-2027-02-13-國立體育大學綜合體育館-林口體育館": {
+      "event": {
+        "url": "https://kham.com.tw/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1IPU91I",
+        "platform": "寬宏售票"
+      },
+      "sessions": {}
+    },
+    "aina-the-end-live-tour-2027-in-taipei-2027-10-16-ticc-台北國際會議中心": {
+      "event": {
+        "url": "https://kham.com.tw/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1HVN53S",
+        "platform": "寬宏售票"
+      },
+      "sessions": {}
+    },
+    "bigbang-2026-2027-world-tour-xx-cosmos-in-kaohsiung-2027-02-27-高雄國家體育場": {
+      "event": {
+        "url": "https://kham.com.tw/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1EMCIC6",
+        "platform": "寬宏售票"
+      },
+      "sessions": {}
+    },
+    "若無你我欲去佗位-限定專場-2026-12-19-legacy-taipei-傳-音樂展演空間": {
+      "event": {
+        "url": "https://ticket.ibon.com.tw/ActivityInfo/Details/40031",
+        "platform": "ibon 售票"
+      },
+      "sessions": {}
+    },
+    "2026-都市女聲-小球-reset-roots-台北場-2026-12-12-legacy-taipei-傳-音樂展演空間": {
+      "event": {
+        "url": "https://www.indievox.com/activity/detail/26_iv04196b4",
+        "platform": "iNDIEVOX"
+      },
+      "sessions": {}
+    },
+    "周治平-有一首歌-演唱會-台北場-2026-12-13-legacy-taipei-傳-音樂展演空間": {
+      "event": {
+        "url": "https://www.indievox.com/activity/detail/26_iv0423082",
+        "platform": "iNDIEVOX"
+      },
+      "sessions": {}
+    },
+    "陳昇2027跨年演唱會-寂靜之喧嘩-2026-12-31-ticc-台北國際會議中心": {
+      "event": {
+        "url": "https://i-chen.kktix.cc/events/d91d455c",
+        "platform": "KKTIX"
+      },
+      "sessions": {}
+    },
+    "the-house-of-溫蒂漫步-wendy-wander-2026-2027-asia-tour-in-taipei-2027-03-27-台北流行音樂中心-表演廳": {
+      "event": {
+        "url": "https://kklivetw.kktix.cc/events/thehouseofww",
+        "platform": "KKTIX"
+      },
+      "sessions": {}
+    },
+    "提芬妮-40週年精選金曲台北演唱會-2027-02-21-westar": {
+      "event": {
+        "url": "https://createwonderfullife.kktix.cc/events/4d40092d",
+        "platform": "KKTIX"
+      },
+      "sessions": {}
+    },
+    "subaru-shibutani-30th-anniversary-asia-tour-2026-in-taipei-2026-12-19-billboard-live-taipei": {
+      "event": {
+        "url": "https://billboardlivetaipeitw.kktix.cc/events/44fc50e6",
+        "platform": "KKTIX"
+      },
+      "sessions": {}
     }
   }
 };

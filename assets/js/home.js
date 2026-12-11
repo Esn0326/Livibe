@@ -6,6 +6,27 @@ const PAGE_SIZE = 24;
 const qs = (selector) => document.querySelector(selector);
 const { transform: transformRawData, escapeHtml, typeLabel } = window.LIVIBE_EVENTS;
 const COMMUNITY = window.LIVIBE_COMMUNITY;
+const cityNames = window.LIVIBE_DATA?.venueData?.locations?.cities || {};
+const venueCatalog = window.LIVIBE_DATA?.venueData?.venues || [];
+
+function venueCity(venueName) {
+    const normalize = (name) => name.toLowerCase().replace(/臺/g, '台').replace(/[\s、()（）-]/g, '');
+    const target = normalize(venueName);
+    if (/國立體育大學|林口體育館/.test(target)) return 'Taoyuan';
+    if (target === 'billboardlivetaipei') return 'Taipei';
+    const venue = venueCatalog.find((item) => normalize(item.name) === target)
+        || venueCatalog.find((item) => target.includes(normalize(item.name)));
+    if (venue) return venue.citySource || venue.city;
+    const city = Object.keys(cityNames).find((key) => target.includes(normalize(cityNames[key].name['zh-TW'].replace(/市$/, ''))));
+    return city || (/台南/.test(target) ? 'Tainan' : null);
+}
+
+function renderCityOptions(events) {
+    const cities = [...new Set(events.flatMap((event) => event.cities))];
+    const label = (city) => cityNames[city]?.name['zh-TW'] || (city === 'Tainan' ? '台南市' : city);
+    cities.sort((a, b) => label(a).localeCompare(label(b), 'zh-TW'));
+    qs('#filter-city').append(...cities.map((city) => new Option(label(city), city)));
+}
 
 function renderStats(events) {
     const upcoming = events.filter((event) => event.isUpcoming).length;
@@ -22,6 +43,7 @@ function renderStats(events) {
 function applyFilters({ reset = true } = {}) {
     const search = qs('#search-input').value.trim().toLowerCase();
     const tag = qs('#filter-tag').value;
+    const city = qs('#filter-city').value;
     const period = qs('#filter-period').value;
     const sort = qs('#sort-order').value;
 
@@ -36,7 +58,8 @@ function applyFilters({ reset = true } = {}) {
         const matchesSearch = !search || haystack.includes(search);
         const matchesTag = tag === 'all' || event.tag === tag;
         const matchesPeriod = period === 'all' || (period === 'upcoming' ? event.isUpcoming : !event.isUpcoming);
-        return matchesSearch && matchesTag && matchesPeriod;
+        const matchesCity = city === 'all' || event.cities.includes(city);
+        return matchesSearch && matchesTag && matchesPeriod && matchesCity;
     });
 
     filteredEvents.sort((a, b) => {
@@ -186,18 +209,23 @@ function renderGrid() {
 }
 
 function renderHomeNews(events) {
+    const today = localDateKey(new Date());
     const newsEvents = events
         .filter((event) => event.isUpcoming)
-        .sort((a, b) => a.startDate.localeCompare(b.startDate))
+        .flatMap((event) => {
+            const session = event.sessions.find((item) => item.date >= today);
+            return session ? [{ event, session }] : [];
+        })
+        .sort((a, b) => a.session.date.localeCompare(b.session.date))
         .slice(0, 3);
 
-    qs('#home-news').innerHTML = newsEvents.map((event) => `
-        <a class="news-card" href="concert.html?id=${encodeURIComponent(event.id)}">
-            <span>${escapeHtml(event.startDate)}</span>
+    qs('#home-news').innerHTML = newsEvents.map(({ event, session }) => `
+        <a class="news-card" href="concert.html?id=${encodeURIComponent(event.id)}&amp;date=${encodeURIComponent(session.date)}">
+            <span>${escapeHtml(session.date)}</span>
             <h3>${escapeHtml(event.title)}</h3>
-            <p>${escapeHtml(event.sessions[0]?.venue || '未提供場館')} 即將登場，場次與場館資訊已收錄。</p>
+            <p>${escapeHtml(session.venue || '未提供場館')}</p>
         </a>
-    `).join('');
+    `).join('') || '<p class="empty-state">目前沒有已收錄的即將舉行演出。</p>';
 }
 
 async function init() {
@@ -207,11 +235,15 @@ async function init() {
     try {
         const rawData = window.LIVIBE_DATA?.concerts;
         if (!Array.isArray(rawData)) throw new Error('演唱會資料格式錯誤');
-        allEvents = transformRawData(rawData);
+        allEvents = transformRawData(rawData).map((event) => ({
+            ...event,
+            cities: event.sessions.map((session) => venueCity(session.venue)).filter(Boolean)
+        }));
+        renderCityOptions(allEvents);
         renderStats(allEvents);
         renderHomeNews(allEvents);
 
-        ['#search-input', '#filter-tag', '#filter-period', '#sort-order'].forEach((selector) => {
+        ['#search-input', '#filter-tag', '#filter-city', '#filter-period', '#sort-order'].forEach((selector) => {
             qs(selector).addEventListener('input', () => applyFilters());
             qs(selector).addEventListener('change', () => applyFilters());
         });

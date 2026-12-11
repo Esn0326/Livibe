@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import vm from 'node:vm';
+import { buildOfflineVenueMaps } from './build-offline-venue-maps.mjs';
 
 const SOURCE_ORIGIN = 'https://twconcertview.com';
 const OUTPUT_DIR = path.resolve('assets', 'venue-maps');
@@ -280,8 +281,9 @@ const output = `/**
  * 請勿直接編輯；重新匯入時會保留 concerts/locations 並更新 venues。
  */
 window.LIVIBE_DATA = ${JSON.stringify({
-    concerts: existingSiteData.concerts || [],
+    ...existingSiteData,
     venueData: { venues: catalog, locations: LOCATION_DATA }
 }, null, 2)};\n`;
 await writeFile(SITE_DATA_PATH, output, 'utf8');
+await buildOfflineVenueMaps();
 console.log(`Done: ${configs.length} layouts grouped into ${catalog.length} venues.`);

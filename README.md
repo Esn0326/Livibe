@@ -31,7 +31,7 @@ LIVIBE 是以 IMDb 評價網站概念呈現演唱會、場館與互動座位視�
 
 ## Local preview
 
-直接開啟 HTML 可以瀏覽演唱會清單、詳情與場館目錄；若要載入全部通用場館互動 SVG，仍建議透過本機伺服器執行：
+直接開啟 HTML 可瀏覽演唱會詳情與互動座位圖。手動修改座位圖 SVG 後，執行 `node tools/build-offline-venue-maps.mjs` 更新本機預覽資料；使用場館匯入工具時會一併更新。也可透過本機伺服器預覽：
 
 ```powershell
 python -m http.server 8765 --bind 127.0.0.1
@@ -68,9 +68,10 @@ node tools/validate-project.mjs
 需要重新擷取官方場館及既有來源的海報時，依序執行：
 
 ```powershell
-node tools/backfill-concert-posters.mjs
-node tools/validate-concert-posters.mjs
 node tools/rebuild-concert-catalog.mjs
+node tools/backfill-concert-posters.mjs
+node tools/rebuild-concert-catalog.mjs
+node tools/validate-concert-posters.mjs
 node tools/validate-project.mjs
 ```
 
@@ -78,6 +79,8 @@ node tools/validate-project.mjs
 
 場館匯入工具 `tools/import-venue-maps.mjs` 會保留演出與地區設定，只更新同一份 `site-data.js` 的場館內容。
 
-查證範圍與主要來源記錄於 `non/research/concert-data-sources.md`。
+每週查核平台清單、各輪結果及查證來源記錄於 `non/research/concert-data-sources.md`。
+
+詳情頁的官方售票入口優先使用 `tools/concert-ticket-links.json`。同一演出的各場次若有獨立售票頁，可用 `sessions` 依日期指定。已有售票活動頁作為海報來源時，重建也會帶入該入口。
 
 首頁的演出行事曆會直接讀取同一份 `site-data.js`，並跟隨藝人、類型與時間篩選條件更新，不需要維護第二份月曆資料。

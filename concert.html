@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LIVIBE | 演唱會詳情</title>
-    <link rel="stylesheet" href="assets/css/app.css?v=20260824-2">
+    <link rel="stylesheet" href="assets/css/app.css?v=20261210-6">
 </head>
 <body>
     <nav class="navbar">
@@ -60,6 +60,13 @@
                     <label for="session-dropdown">選擇場次</label>
                     <select id="session-dropdown"></select>
                 </div>
+                <section id="ticket-panel" class="ticket-panel" aria-labelledby="ticket-heading" hidden>
+                    <div>
+                        <h2 id="ticket-heading">購票資訊</h2>
+                        <p id="ticket-status" aria-live="polite"></p>
+                    </div>
+                    <a id="ticket-link" class="secondary-button" target="_blank" rel="noopener noreferrer" hidden></a>
+                </section>
             </div>
         </section>
 
@@ -170,9 +177,10 @@
         </section>
     </main>
 
-    <script src="assets/data/site-data.js?v=20261015-2"></script>
-    <script src="assets/js/venue-maps.js?v=20260821-10"></script>
+    <script src="assets/data/site-data.js?v=20261210-4"></script>
+    <script src="assets/js/venue-maps.js?v=20261210-6"></script>
     <script src="assets/js/core.js?v=20261015-1"></script>
-    <script src="assets/js/concert.js?v=20261015-1"></script>
+    <script src="assets/data/poster-focus.js?v=20261210-3"></script>
+    <script src="assets/js/concert.js?v=20261210-6"></script>
 </body>
 </html>

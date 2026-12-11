@@ -1,10 +1,17 @@
 import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { runInNewContext } from 'node:vm';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const posterPath = resolve(projectRoot, 'tools/concert-posters.json');
-const posters = JSON.parse(await readFile(posterPath, 'utf8'));
+const siteDataPath = resolve(projectRoot, 'assets/data/site-data.js');
+const context = { window: {} };
+runInNewContext(await readFile(siteDataPath, 'utf8'), context);
+const events = new Map();
+for (const row of context.window.LIVIBE_DATA.concerts) {
+    if (!events.has(row.eventId) || row.posterUrl) events.set(row.eventId, row.posterUrl);
+}
+const missing = [...events].filter(([, url]) => !url).map(([eventId]) => eventId);
 const userAgent = 'LIVIBE poster validator/1.0 (+https://esn0326.github.io/Livibe/)';
 
 async function validatePoster([eventId, poster]) {
@@ -36,7 +43,7 @@ async function validatePoster([eventId, poster]) {
     }
 }
 
-const entries = Object.entries(posters);
+const entries = [...events].filter(([, url]) => url).map(([eventId, posterUrl]) => [eventId, { posterUrl }]);
 const failures = [];
 const concurrency = 12;
 let cursor = 0;
@@ -50,8 +57,9 @@ await Promise.all(Array.from({ length: concurrency }, async () => {
 }));
 
 if (failures.length) {
-    console.error(JSON.stringify({ checked: entries.length, failures }, null, 2));
+    console.error(JSON.stringify({ checked: entries.length, missing, failures }, null, 2));
     process.exitCode = 1;
 } else {
-    console.log(JSON.stringify({ checked: entries.length, reachableImages: entries.length, status: 'ok' }, null, 2));
+    console.log(JSON.stringify({ checked: entries.length, reachableImages: entries.length, missing, status: missing.length ? 'incomplete' : 'ok' }, null, 2));
+    if (missing.length) process.exitCode = 1;
 }

@@ -73,7 +73,8 @@ async function fetchText(url) {
             'User-Agent': userAgent,
             Accept: 'text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8'
         },
-        redirect: 'follow'
+        redirect: 'follow',
+        signal: AbortSignal.timeout(15_000)
     });
     if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
     return { text: await response.text(), url: response.url };
@@ -140,8 +141,18 @@ const events = [...eventMap.values()].map((event) => ({
     dates: [...event.dates]
 }));
 
-const posters = {};
+const previousPosters = JSON.parse(await readFile(outputPath, 'utf8'));
+// Previously verified sources remain usable after a platform archives its event page.
+const posters = Object.fromEntries(Object.entries(previousPosters).filter(([eventId]) => eventMap.has(eventId)));
 const audit = [];
+const overrides = {
+    ...JSON.parse(await readFile(searchOverridePath, 'utf8')),
+    ...JSON.parse(await readFile(overridePath, 'utf8'))
+};
+for (const [eventId, override] of Object.entries(overrides)) {
+    if (!eventMap.has(eventId)) throw new Error(`Unknown poster override event: ${eventId}`);
+    posters[eventId] = override;
+}
 
 function chooseEvent({ title, dates, venuePattern }) {
     let candidates = events.filter((event) => !posters[event.id]?.posterUrl);
@@ -283,29 +294,26 @@ async function crawlRecordedSources() {
     }, 5);
 }
 
-await crawlTaipeiArena();
-await crawlCurrentTaipeiArena();
-await crawlKaohsiungArena();
-await crawlRecordedSources();
-
-const overrides = {
-    ...JSON.parse(await readFile(searchOverridePath, 'utf8')),
-    ...JSON.parse(await readFile(overridePath, 'utf8'))
-};
-for (const [eventId, override] of Object.entries(overrides)) {
-    if (!eventMap.has(eventId)) throw new Error(`Unknown poster override event: ${eventId}`);
-    posters[eventId] = override;
+const sourceFailures = [];
+for (const crawl of [crawlTaipeiArena, crawlCurrentTaipeiArena, crawlKaohsiungArena, crawlRecordedSources]) {
+    try {
+        await crawl();
+    } catch (error) {
+        sourceFailures.push(`${crawl.name}: ${error.message}`);
+    }
 }
 
 const sortedPosters = Object.fromEntries(Object.entries(posters).sort(([left], [right]) => left.localeCompare(right, 'zh-Hant')));
 await writeFile(outputPath, `${JSON.stringify(sortedPosters, null, 2)}\n`, 'utf8');
 
-const coveredEvents = events.filter((event) => sortedPosters[event.id]?.posterUrl).length;
+const existingPosterIds = new Set(rows.filter((row) => row.posterUrl).map((row) => row.eventId));
+const missing = events.filter((event) => !sortedPosters[event.id]?.posterUrl && !existingPosterIds.has(event.id));
 console.log(JSON.stringify({
     events: events.length,
-    coveredEvents,
+    coveredEvents: events.length - missing.length,
     addedThisRun: audit.length,
-    missingEvents: events.length - coveredEvents,
+    missingEvents: missing.map((event) => event.id),
+    sourceFailures,
     bySource: audit.reduce((counts, item) => ({ ...counts, [item.sourceType]: (counts[item.sourceType] || 0) + 1 }), {})
 }, null, 2));
 
@@ -314,4 +322,4 @@ if (audit.length) {
     for (const item of audit) console.log(`- ${item.title} <- ${item.sourceType}`);
 }
 
-if (coveredEvents !== events.length) process.exitCode = 1;
+if (missing.length || sourceFailures.length) process.exitCode = 1;
