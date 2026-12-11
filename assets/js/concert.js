@@ -7,12 +7,22 @@ const COMMUNITY = window.LIVIBE_COMMUNITY;
 const CONCERT_CONFIG_KEY = 'livibe-concert-venue-configs';
 const RAW_VENUES = window.LIVIBE_DATA?.venueData?.venues || [];
 const CONCERT_IMPORTED_ZONE_INFO = {};
+const VENUE_ALIASES = {
+    '高雄國家體育場': 'kaohsiung-national-stadium',
+    '國立體育大學綜合體育館': 'ntsu-arena-linkou',
+    '國立體育大學綜合體育館 (林口體育館)': 'ntsu-arena-linkou',
+    '林口體育館': 'ntsu-arena-linkou',
+    '台北流行音樂中心 表演廳': 'taipei-music-center',
+    '高雄流行音樂中心 海音館': 'kaohsiung-music-center',
+    'Legacy Taipei 傳 音樂展演空間': 'legacy-taipei',
+    '新北市工商展覽中心': 'new-taipei-exhibition-hall'
+};
 
 function venueConfigs(venue) {
     if (venue.id === 'taipei-arena') {
         return [
-            { id: 'taipei-arena-single', label: '單側舞台', mapKind: 'taipei-single', zoneCount: 48 },
-            { id: 'taipei-arena-center', label: '中央舞台', mapKind: 'taipei-center', zoneCount: 48 }
+            { id: 'taipei-arena-single', label: '單側舞台', mapKind: 'taipei-single', zoneCount: 85 },
+            { id: 'taipei-arena-center', label: '中央舞台', mapKind: 'taipei-center', zoneCount: 110 }
         ];
     }
     if (venue.id === 'ntsu-arena-linkou') {
@@ -25,6 +35,7 @@ const CONCERT_VENUES = RAW_VENUES.map((venue) => ({ ...venue, configs: venueConf
 
 function normalizedVenueName(value) {
     return String(value || '')
+        .normalize('NFKC')
         .replace(/臺/g, '台')
         .replace(/[\s·・()（）\-]/g, '')
         .replace(/體育館|綜合體育館|主場館|展演館/g, '館')
@@ -33,13 +44,12 @@ function normalizedVenueName(value) {
 
 function findSessionVenue(sessionVenue) {
     const target = normalizedVenueName(sessionVenue);
-    const aliasId = /林口|國立體育大學/.test(sessionVenue) ? 'ntsu-arena-linkou' : null;
-    if (aliasId) return CONCERT_VENUES.find((venue) => venue.id === aliasId) || null;
-    return CONCERT_VENUES.find((venue) => {
-        const candidate = normalizedVenueName(venue.name);
-        return candidate === target || candidate.includes(target) || target.includes(candidate);
-    }) || null;
+    const aliasId = VENUE_ALIASES_BY_NAME.get(target);
+    return CONCERT_VENUES.find((venue) => aliasId ? venue.id === aliasId : normalizedVenueName(venue.name) === target) || null;
 }
+
+const VENUE_ALIASES_BY_NAME = new Map(Object.entries(VENUE_ALIASES)
+    .map(([name, id]) => [normalizedVenueName(name), id]));
 
 function concertConfigKey(event, session) {
     return `${event.id}:${session.date}:${normalizedVenueName(session.venue)}`;
@@ -55,12 +65,26 @@ function readConcertConfigs() {
 
 function selectedVenueConfig(event, session, venue) {
     const configs = venue?.configs || [];
-    const savedId = readConcertConfigs()[concertConfigKey(event, session)];
-    return configs.find((config) => config.id === savedId) || configs[0] || null;
+    const savedId = readConcertConfigs()?.[concertConfigKey(event, session)];
+    const saved = configs.find((config) => config.id === savedId);
+    if (saved) return { config: saved, status: '本機指定配置' };
+
+    const layouts = window.LIVIBE_DATA?.concertLayouts?.[event.id];
+    const reference = layouts?.sessions?.[session.date] || layouts?.event;
+    const verified = configs.find((config) => config.id === reference?.config);
+    if (verified) return { config: verified, status: '依本場公開資料選擇的配置', source: officialHttpsUrl(reference.source)?.href };
+
+    return { config: configs[0] || null, status: '場館參考配置（場次舞台未核實）' };
 }
 
 function mapsUrl(venue) {
     return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue)}`;
+}
+
+function officialHttpsUrl(value) {
+    if (!value || !URL.canParse(value)) return null;
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password ? url : null;
 }
 
 function discussionKey(eventId) {
@@ -147,12 +171,11 @@ function renderTicketLink(event, session) {
     const past = session.date < todayInTaiwan;
     const link = qs('#ticket-link');
     const status = qs('#ticket-status');
-    const url = source?.url && URL.canParse(source.url) ? new URL(source.url) : null;
-    const valid = url?.protocol === 'https:' && !url.username && !url.password;
+    const url = officialHttpsUrl(source?.url);
 
     qs('#ticket-panel').hidden = false;
-    link.hidden = !valid;
-    if (!valid) {
+    link.hidden = !url;
+    if (!url) {
         link.removeAttribute('href');
         status.textContent = past ? '此場次已結束，尚未收錄原售票連結。' : '尚未收錄官方售票連結。';
         return;
@@ -170,11 +193,15 @@ function renderTicketLink(event, session) {
 function updateSession(index) {
     currentSessionIndex = index;
     const session = currentEvent.sessions[index];
+    const url = new URL(window.location.href);
+    if (currentEvent.sessions.length > 1 && url.searchParams.get('date') !== session.date) {
+        url.searchParams.set('date', session.date);
+        window.history.replaceState(window.history.state, '', url);
+    }
     qs('#display-date').textContent = session.label;
     qs('#display-venue').textContent = session.venue;
     renderTicketLink(currentEvent, session);
     qs('#display-map').href = mapsUrl(session.venue);
-    qs('#diagram-venue-name').textContent = `${session.venue} · 本場配置`;
     renderConcertVenueConfiguration(currentEvent, session);
 }
 
@@ -302,7 +329,7 @@ function genericConcertImportedView(zone, venue, config, index) {
     };
 }
 
-function renderConcertConfigControl(event, session, venue, config) {
+function renderConcertConfigControl(event, session, venue, { config, status, source }) {
     const container = qs('#concert-config-admin');
     if (!container) return;
     if (!venue || !config) {
@@ -311,7 +338,8 @@ function renderConcertConfigControl(event, session, venue, config) {
     }
     const canManage = ACCESS.can('concert.venue_config.manage');
     container.innerHTML = `
-        <span class="concert-config-status">目前配置：${escapeHtml(config.label)}</span>
+        <span class="concert-config-status">${escapeHtml(status)}：${escapeHtml(config.label)}</span>
+        ${source ? `<a class="text-link" href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">查看本場配置來源 ↗</a>` : ''}
         ${canManage ? `<label class="concert-config-control">
             <span>修改本場配置</span>
             <select aria-label="修改演唱會場館配置">
@@ -320,7 +348,7 @@ function renderConcertConfigControl(event, session, venue, config) {
         </label>` : ''}`;
     container.querySelector('select')?.addEventListener('change', (changeEvent) => {
         if (!ACCESS.can('concert.venue_config.manage')) return;
-        const settings = readConcertConfigs();
+        const settings = readConcertConfigs() || {};
         settings[concertConfigKey(event, session)] = changeEvent.target.value;
         localStorage.setItem(CONCERT_CONFIG_KEY, JSON.stringify(settings));
         renderConcertVenueConfiguration(event, session);
@@ -329,10 +357,19 @@ function renderConcertConfigControl(event, session, venue, config) {
 
 async function renderConcertVenueConfiguration(event, session) {
     const venue = findSessionVenue(session.venue);
-    const config = selectedVenueConfig(event, session, venue);
-    renderConcertConfigControl(event, session, venue, config);
+    const selection = selectedVenueConfig(event, session, venue);
+    const { config } = selection;
+    renderConcertConfigControl(event, session, venue, selection);
     const diagram = qs('#stage-svg-diagram');
     if (!diagram) return;
+    const mapLink = qs('#concert-venue-map-link');
+    mapLink.hidden = !config;
+    mapLink.removeAttribute('href');
+    const mapParams = config ? new URLSearchParams({ venue: venue.id, config: config.id }) : null;
+    if (mapParams) mapLink.href = `venues.html?${mapParams}`;
+    qs('#diagram-venue-name').textContent = config ? `${session.venue} · ${config.label}` : session.venue;
+    const zoomButtons = document.querySelectorAll('#venue-section [data-map-action]:not([data-map-action="hide-empty"])');
+    zoomButtons.forEach((button) => { button.disabled = true; });
     const hideButton = document.querySelector('#venue-section [data-map-action="hide-empty"]');
     if (hideButton) {
         hideButton.disabled = true;
@@ -344,7 +381,9 @@ async function renderConcertVenueConfiguration(event, session) {
     qs('#view-title').textContent = '請選擇座位區';
     qs('#view-location').textContent = session.venue;
     qs('#view-score').textContent = '--';
-    qs('#view-description').textContent = config ? '點選座位圖上的區域，查看視野參考。' : '此場館尚未建立座位配置。';
+    qs('#view-description').textContent = config
+        ? '點選座位圖上的區域，查看視野參考。'
+        : '此場館尚未收錄互動座位圖。若有官方售票連結，可前往查看該場次的座位資訊。';
     qs('#view-tags').replaceChildren();
     const photo = qs('#seat-view-photo');
     photo.classList.add('is-placeholder');
@@ -360,7 +399,11 @@ async function renderConcertVenueConfiguration(event, session) {
         infoStore: CONCERT_IMPORTED_ZONE_INFO
     });
     if (!zones) return;
-    bindSvgStageControls(zones);
+    zoomButtons.forEach((button) => { button.disabled = !zones.length; });
+    bindSvgStageControls(zones, venue, config, (zoneId) => {
+        mapParams.set('zone', zoneId);
+        mapLink.href = `venues.html?${mapParams}`;
+    });
     if (config && !zones.length) qs('#view-description').textContent = '目前沒有可選擇的座位區。';
 }
 
@@ -406,7 +449,6 @@ function renderDetail(event) {
     qs('#detail-artist').textContent = event.displayArtist;
     updateRatingSummary(event);
     qs('#display-organizer').textContent = event.organizer;
-    window.setupArenaMapControls(qs('#stage-svg-diagram'), document.querySelector('#venue-section [data-map-tools]'));
     const catalogSnapshot = window.LIVIBE_DATA?.meta?.catalogSnapshot;
     qs('#summary-text').textContent = `${event.title} 收錄於 LIVIBE 演唱會資料庫，目前包含 ${event.sessions.length} 個場次、${event.artists.length} 組演出名單與場館資訊。${catalogSnapshot ? ` 資料查證基準：${catalogSnapshot}。` : ''}`;
 
@@ -461,7 +503,7 @@ async function loadDetail() {
 }
 
 loadDetail();
-function bindSvgStageControls(zones) {
+function bindSvgStageControls(zones, venue, config, onSelect) {
     const stageDescriptions = {
         v001: { title: '特區 001', location: '平面區 · 前段左側', score: '9.2', copy: '距離表演者很近，能清楚看到表情；觀看主舞台需要稍微向右轉。', tags: ['近距離', '側面視角'], photo: 0 },
         v002: { title: '特區 002', location: '平面區 · 中央偏左', score: '9.0', copy: '兼顧近距離震撼感與主音場表現，延伸舞台經過時距離很近。', tags: ['延伸舞台近', '音場均衡'], photo: 1 },
@@ -477,9 +519,10 @@ function bindSvgStageControls(zones) {
     Object.assign(stageDescriptions, window.TAIPEI_ARENA_ZONES || {});
     Object.assign(stageDescriptions, window.LINKOU_ARENA_ZONES || {});
     Object.assign(stageDescriptions, CONCERT_IMPORTED_ZONE_INFO);
-    const select = window.LIVIBE_MAP_UTILS.bindZones(zones, (zoneId) => {
-        const view = stageDescriptions[zoneId];
-        if (!view) return;
+    const zonesById = new Map(zones.map((zone) => [zone.dataset.zone, zone]));
+    const select = window.LIVIBE_MAP_UTILS.bindZones(zones, (zoneId, { updateLink = true } = {}) => {
+        const view = stageDescriptions[zoneId] || genericConcertImportedView(zonesById.get(zoneId), venue, config);
+        if (updateLink) onSelect(zoneId);
         qs('#view-title').textContent = view.title;
         qs('#view-location').textContent = view.location;
         qs('#view-score').textContent = '--';
@@ -489,5 +532,5 @@ function bindSvgStageControls(zones) {
         qs('#seat-view-photo').style.backgroundImage = 'none';
         qs('#seat-view-photo').innerHTML = `<span>${escapeHtml(view.title)} · 等待真實視野投稿</span>`;
     });
-    if (zones.length) select(zones[0]);
+    if (zones.length) select(zones[0], { updateLink: false });
 }

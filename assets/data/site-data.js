@@ -8953,6 +8953,38 @@ window.LIVIBE_DATA = {
       }
     }
   },
+  "concertLayouts": {
+    "飛行日-巡迴演唱會-2022-10-08-台北小巨蛋": {
+      "sessions": {
+        "2022-10-08": {
+          "config": "taipei-arena-center",
+          "source": "https://www.bin-music.com.tw/news/1520"
+        }
+      }
+    },
+    "飛行日-2026巡迴演唱會-高雄站-2026-09-12-高雄巨蛋": {
+      "sessions": {
+        "2026-09-12": {
+          "config": "kaohsiung-arena-center-stage",
+          "source": "https://www.kaoarena.com.tw/Home/CalendarDetail?id=229"
+        }
+      }
+    },
+    "飛行日-2026巡迴演唱會-台北站-2026-12-05-台北小巨蛋": {
+      "sessions": {
+        "2026-12-05": {
+          "config": "taipei-arena-center",
+          "source": "https://www.arena.taipei/News_Content.aspx?n=4A7BFF61FA074F0F&s=EC29FBA0E020B360&sms=F9A95D3F5A5C2C68"
+        }
+      }
+    },
+    "bts-world-tour-arirang-in-kaohsiung-2026-11-19-高雄國家體育場": {
+      "event": {
+        "config": "kaohsiung-national-stadium-center-stage",
+        "source": "https://twconcertview.com/venue/kaohsiung-national-stadium-center-stage/"
+      }
+    }
+  },
   "ticketLinks": {
     "2026-plave-world-tour-keep-it-manic-in-taipei-2026-10-23-國立體育大學綜合體育館-林口體育館": {
       "event": {

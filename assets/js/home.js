@@ -140,7 +140,7 @@ function renderCalendar(events) {
                 <div class="calendar-day-events">
                     ${visibleEvents.map((event) => `
                         <a class="calendar-event ${dateKey >= todayKey ? 'upcoming' : 'past'}"
-                           href="concert.html?id=${encodeURIComponent(event.id)}"
+                           href="concert.html?id=${encodeURIComponent(event.id)}&amp;date=${encodeURIComponent(dateKey)}"
                            title="${escapeHtml(event.title)}｜${escapeHtml(event.sessions.find((session) => session.date === dateKey)?.venue || '')}">
                             ${escapeHtml(event.title)}
                         </a>

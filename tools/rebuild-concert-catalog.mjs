@@ -466,10 +466,19 @@ const meta = {
     catalogPolicy: '排除純傳聞、未定日期活動、典禮與體育中場演出'
 };
 
+const concertLayouts = existingData.concertLayouts || {};
+for (const [eventId, layouts] of Object.entries(concertLayouts)) {
+    const event = events.find((item) => item.id === eventId);
+    if (!event) throw new Error('Unknown seating layout event: ' + eventId);
+    for (const date of Object.keys(layouts.sessions || {})) {
+        if (!event.dates.includes(date)) throw new Error('Unknown seating layout session: ' + eventId + ' (' + date + ')');
+    }
+}
+
 const output = `/**
  * LIVIBE 網站資料唯一來源。
  * 集中管理演出、國家、城市、多語系、色票、場館與舞台配置。
  */
-window.LIVIBE_DATA = ${JSON.stringify({ meta, concerts, venueData: existingData.venueData, ticketLinks }, null, 2)};\n`;
+window.LIVIBE_DATA = ${JSON.stringify({ meta, concerts, venueData: existingData.venueData, concertLayouts, ticketLinks }, null, 2)};\n`;
 await writeFile(outputPath, output, 'utf8');
 console.log(`Rebuilt ${concerts.length} concert rows from ${events.length} verified events in site-data.js.`);
